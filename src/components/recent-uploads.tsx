@@ -37,17 +37,17 @@ export default function RecentUploads() {
   }, []);
 
   return (
-    <section className="w-full bg-[#010101] py-20 px-6 md:px-12">
+    <section className="w-full bg-[var(--bg-page)] py-20 px-6 md:px-12 transition-colors duration-200">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#c9a747]/30 bg-[#c9a747]/10 px-3.5 py-1 text-xs font-semibold text-[#c9a747]">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-3.5 py-1 text-xs font-semibold text-[var(--gold-text)]">
               <Play size={12} /> Fresh Content
             </div>
             <h2
               style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-              className="font-display text-4xl md:text-5xl font-normal uppercase tracking-wide text-[#f5f5f5]"
+              className="font-display text-4xl md:text-5xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
             >
               Latest Uploads
             </h2>
@@ -56,7 +56,7 @@ export default function RecentUploads() {
             href="https://www.youtube.com/@Coachjoshofficial"
             target="_blank"
             rel="noreferrer"
-            className="text-sm font-semibold text-[#c9a747] hover:text-[#efd689] transition-colors flex items-center gap-1.5"
+            className="text-sm font-semibold text-[var(--gold-text)] hover:text-[#c9a747] transition-colors flex items-center gap-1.5"
           >
             View Channel <ExternalLink size={14} />
           </a>
@@ -68,14 +68,14 @@ export default function RecentUploads() {
             <Loader2 className="animate-spin text-[#c9a747]" size={28} />
           </div>
         ) : error ? (
-          <div className="text-center py-12 rounded-2xl border border-white/[0.12] bg-[#090909]">
-            <p className="text-sm text-[#8f8f8f]">
+          <div className="text-center py-12 rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)]">
+            <p className="text-sm text-[var(--text-muted)]">
               Unable to load videos.{' '}
               <a
                 href="https://www.youtube.com/@Coachjoshofficial"
                 target="_blank"
                 rel="noreferrer"
-                className="text-[#c9a747] hover:text-[#efd689] underline"
+                className="text-[var(--gold-text)] hover:text-[#c9a747] underline"
               >
                 Visit channel &rarr;
               </a>
@@ -89,10 +89,11 @@ export default function RecentUploads() {
                 href={video.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#090909] hover:border-[#c9a747]/50 hover:bg-[#0d0d0d] transition-all duration-200 cursor-pointer"
+                style={{ boxShadow: 'var(--card-shadow)' }}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] hover:border-[#c9a747]/60 hover:bg-[var(--bg-card-hover)] transition-all duration-200 cursor-pointer"
               >
                 {/* Thumbnail */}
-                <div className="relative aspect-video w-full overflow-hidden border-b border-white/[0.08] bg-[#121212] pointer-events-none">
+                <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] pointer-events-none">
                   <Image
                     src={video.thumbnail}
                     alt={video.title}
@@ -111,14 +112,14 @@ export default function RecentUploads() {
                 {/* Text Info */}
                 <div className="p-4 flex flex-col flex-1 justify-between pointer-events-none">
                   <div>
-                    <h3 className="text-sm font-semibold leading-snug text-[#f5f5f5] line-clamp-2 mb-1.5 group-hover:text-[#c9a747] transition-colors">
+                    <h3 className="text-sm font-semibold leading-snug text-[var(--text-primary)] line-clamp-2 mb-1.5 group-hover:text-[var(--gold-text)] transition-colors">
                       {video.title}
                     </h3>
-                    <p className="text-xs text-[#8f8f8f] line-clamp-2 mb-3">
+                    <p className="text-xs text-[var(--text-muted)] line-clamp-2 mb-3">
                       {video.description}
                     </p>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#8f8f8f]/70 pt-3 border-t border-white/[0.08]">
+                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)] pt-3 border-t border-[var(--border-subtle)]">
                     <Clock size={12} className="text-[#c9a747]" />
                     <span>{video.date}</span>
                   </div>

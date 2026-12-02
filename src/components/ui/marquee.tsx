@@ -4,7 +4,7 @@ import React from 'react';
 
 export default function Marquee({ text }: { text: string }) {
   return (
-    <div className="relative flex w-full overflow-hidden border-y border-white/[0.1] bg-[#090909] py-3.5 text-[#c9a747]">
+    <div className="relative flex w-full overflow-hidden border-y border-[var(--border-subtle)] bg-[var(--bg-section-alt)] py-3.5 text-[var(--gold-text)] transition-colors duration-200">
       <div className="flex animate-marquee whitespace-nowrap">
         {[...Array(10)].map((_, i) => (
           <span

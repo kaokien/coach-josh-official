@@ -26,12 +26,12 @@ export default function TestimonialsSection() {
   ];
 
   return (
-    <section className="border-b border-white/[0.08] bg-[#010101] px-6 py-24 md:px-12">
+    <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-page)] px-6 py-24 md:px-12 transition-colors duration-200">
       <div className="mx-auto max-w-6xl">
         {/* --- GOOGLE REVIEWS --- */}
         <div className="mb-24">
           <div className="text-center mb-12">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#c9a747]/30 bg-[#c9a747]/10 px-4 py-1.5 text-xs font-semibold text-[#c9a747]">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-4 py-1.5 text-xs font-semibold text-[var(--gold-text)]">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="inline-block">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
                 <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -42,7 +42,7 @@ export default function TestimonialsSection() {
             </div>
             <h2
               style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[#f5f5f5]"
+              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
             >
               What <span className="text-[#c9a747]">Students Say</span>
             </h2>
@@ -68,7 +68,8 @@ export default function TestimonialsSection() {
             ].map((review, i) => (
               <div
                 key={i}
-                className="rounded-2xl border border-white/[0.12] bg-[#090909] p-6 flex flex-col gap-4 hover:border-[#c9a747]/40 transition-colors"
+                style={{ boxShadow: 'var(--card-shadow)' }}
+                className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] p-6 flex flex-col gap-4 hover:border-[#c9a747]/50 transition-colors"
               >
                 {/* Stars */}
                 <div className="flex gap-1">
@@ -80,18 +81,18 @@ export default function TestimonialsSection() {
                 </div>
 
                 {/* Quote */}
-                <p className="text-sm sm:text-base text-[#f5f5f5]/85 leading-relaxed flex-1">
+                <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed flex-1">
                   &ldquo;{review.text}&rdquo;
                 </p>
 
                 {/* Reviewer */}
-                <div className="flex items-center gap-3 pt-3 border-t border-white/[0.08]">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#c9a747]/15 border border-[#c9a747]/30 text-xs font-bold text-[#c9a747]">
+                <div className="flex items-center gap-3 pt-3 border-t border-[var(--border-subtle)]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--gold-badge-bg)] border border-[var(--gold-badge-border)] text-xs font-bold text-[var(--gold-text)]">
                     {review.initials}
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-[#f5f5f5]">{review.name}</div>
-                    <div className="text-[11px] text-[#8f8f8f]">Verified Google Review</div>
+                    <div className="text-xs font-semibold text-[var(--text-primary)]">{review.name}</div>
+                    <div className="text-[11px] text-[var(--text-muted)]">Verified Google Review</div>
                   </div>
                 </div>
               </div>
@@ -103,7 +104,7 @@ export default function TestimonialsSection() {
               href="https://maps.app.goo.gl/WjuigDBxv9MeaDk99"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-[#090909] px-6 py-2.5 text-xs font-semibold uppercase tracking-wide text-[#f5f5f5] hover:border-[#c9a747]/60 hover:text-[#c9a747] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-card)] bg-[var(--bg-card)] px-6 py-2.5 text-xs font-semibold uppercase tracking-wide text-[var(--text-primary)] hover:border-[#c9a747] hover:text-[var(--gold-text)] transition-colors"
             >
               View All 37+ Google Reviews ↗
             </a>
@@ -111,11 +112,11 @@ export default function TestimonialsSection() {
         </div>
 
         {/* --- TRANSFORMATIONS --- */}
-        <div className="border-t border-white/[0.08] pt-20">
+        <div className="border-t border-[var(--border-subtle)] pt-20">
           <div className="text-center mb-14">
             <h2
               style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[#f5f5f5]"
+              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
             >
               Body <span className="text-[#c9a747]">Transformations</span>
             </h2>
@@ -126,8 +127,8 @@ export default function TestimonialsSection() {
             {transformations.map((item, index) => (
               <div
                 key={item.id}
-                className="relative min-w-[85vw] snap-center overflow-hidden rounded-2xl border border-white/[0.12] bg-[#090909] md:min-w-0 animate-fade-in-up"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                style={{ animationDelay: `${index * 0.1}s`, boxShadow: 'var(--card-shadow)' }}
+                className="relative min-w-[85vw] snap-center overflow-hidden rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] md:min-w-0 animate-fade-in-up"
               >
                 <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20">
                   <div className="rounded-full bg-[#c9a747] px-3.5 py-1 text-xs font-bold uppercase tracking-wide text-[#010101] shadow-md">
@@ -137,7 +138,7 @@ export default function TestimonialsSection() {
 
                 <div className="flex h-[360px] w-full">
                   {/* Before */}
-                  <div className="relative w-1/2 border-r border-white/[0.1] overflow-hidden group">
+                  <div className="relative w-1/2 border-r border-[var(--border-subtle)] overflow-hidden group">
                     <div className="absolute bottom-3 left-3 z-10 rounded-md bg-black/75 backdrop-blur-sm border border-white/15 px-2 py-0.5 text-[10px] font-semibold text-[#f5f5f5] uppercase tracking-wider">
                       Before
                     </div>

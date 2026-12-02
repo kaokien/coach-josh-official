@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useTheme } from '@/components/theme-provider';
 import {
   Instagram,
   Youtube,
@@ -280,7 +281,7 @@ const ResourceLink = ({
 };
 
 export default function LinksPage() {
-  const [isLight, setIsLight] = useState(false);
+  const { isLight, toggleTheme } = useTheme();
 
   return (
     <main
@@ -296,7 +297,7 @@ export default function LinksPage() {
         <div className="flex justify-end mb-2">
           <button
             type="button"
-            onClick={() => setIsLight((prev) => !prev)}
+            onClick={toggleTheme}
             aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all duration-200 ${
               isLight

@@ -6,20 +6,20 @@ import { cn } from '@/lib/utils';
 
 const CommunitySection = () => {
   return (
-    <section id="community" className="border-b border-white/[0.08] bg-[#090909] px-6 py-24 md:px-12">
+    <section id="community" className="border-b border-[var(--border-subtle)] bg-[var(--bg-section-alt)] px-6 py-24 md:px-12 transition-colors duration-200">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           <div className="flex-1">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#c9a747]/30 bg-[#c9a747]/10 px-4 py-1.5 text-xs font-semibold text-[#c9a747]">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-4 py-1.5 text-xs font-semibold text-[var(--gold-text)]">
               <MessageCircle size={15} /> Discord Community
             </div>
             <h2
               style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[#f5f5f5] leading-none"
+              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[var(--text-primary)] leading-none"
             >
               Join <span className="text-[#c9a747]">400+ Fighters</span>
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#8f8f8f] leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
               Get feedback on your technique, share wins, and connect with other fighters training with Coach Josh.
             </p>
             <ul className="mt-7 space-y-3">
@@ -29,7 +29,7 @@ const CommunitySection = () => {
                 'Exclusive training tips & drills',
                 'Accountability & motivation',
               ].map((item, i) => (
-                <li key={i} className="flex items-center gap-3 text-sm sm:text-base text-[#f5f5f5]/90">
+                <li key={i} className="flex items-center gap-3 text-sm sm:text-base text-[var(--text-secondary)]">
                   <Check size={17} className="text-[#c9a747] shrink-0" />
                   {item}
                 </li>
@@ -48,8 +48,11 @@ const CommunitySection = () => {
           </div>
 
           <div className="flex-1 w-full max-w-md">
-            <div className="rounded-2xl border border-white/[0.12] bg-[#010101] overflow-hidden shadow-2xl">
-              <div className="bg-[#121212] border-b border-white/[0.08] px-5 py-4 flex items-center gap-3">
+            <div
+              style={{ boxShadow: 'var(--card-shadow)' }}
+              className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-page)] overflow-hidden"
+            >
+              <div className="bg-[var(--bg-subtle)] border-b border-[var(--border-subtle)] px-5 py-4 flex items-center gap-3">
                 <div className="h-10 w-10 rounded-full bg-[#c9a747] flex items-center justify-center">
                   <span
                     style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
@@ -59,9 +62,9 @@ const CommunitySection = () => {
                   </span>
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-[#f5f5f5]">Coach Josh Official</div>
-                  <div className="text-xs text-[#c9a747] flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400"></span>
+                  <div className="text-sm font-bold text-[var(--text-primary)]">Coach Josh Official</div>
+                  <div className="text-xs text-[var(--gold-text)] flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
                     Active Training Community
                   </div>
                 </div>
@@ -81,7 +84,9 @@ const CommunitySection = () => {
                     key={i}
                     className={cn(
                       "px-3.5 py-2 rounded-xl text-sm flex items-center justify-between",
-                      channel.unread ? "text-[#f5f5f5] bg-white/[0.06] font-medium" : "text-[#8f8f8f]"
+                      channel.unread
+                        ? "text-[var(--text-primary)] bg-[var(--bg-subtle)] font-medium"
+                        : "text-[var(--text-muted)]"
                     )}
                   >
                     <span>{channel.name}</span>

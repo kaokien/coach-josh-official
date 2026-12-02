@@ -45,7 +45,7 @@ function LandingPageContent() {
     <main
       id="main-content"
       style={{ fontFamily: "var(--font-barlow), 'Barlow', sans-serif" }}
-      className="relative min-h-screen bg-[#010101] text-[#f5f5f5] selection:bg-[#c9a747] selection:text-[#010101]"
+      className="relative min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-200 selection:bg-[#c9a747] selection:text-[#010101]"
     >
       <Navigation />
 

@@ -33,12 +33,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(
           "group relative inline-flex items-center justify-center gap-2.5 rounded-full border font-bold uppercase tracking-wide transition-all duration-200 px-7 py-3.5 text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed",
 
-          // Variants (Black & Gold palette matching Links page)
+          // Variants (Black & Gold palette matching Links page, Light/Dark aware)
           variant === 'default' && "bg-[#c9a747] border-[#c9a747] text-[#010101] hover:bg-[#efd689] hover:border-[#efd689]",
-          variant === 'outline' && "bg-[#090909] border-white/[0.16] text-[#f5f5f5] hover:border-[#c9a747]/60 hover:text-[#c9a747]",
-          variant === 'destructive' && "bg-[#c9a747]/15 border-[#c9a747]/40 text-[#c9a747] hover:bg-[#c9a747] hover:text-[#010101]",
-          variant === 'secondary' && "bg-[#f5f5f5] border-[#f5f5f5] text-[#010101] hover:bg-[#efd689] hover:border-[#efd689]",
-          variant === 'ghost' && "bg-transparent border-transparent text-[#c9a747] hover:bg-white/[0.06]",
+          variant === 'outline' && "bg-[var(--bg-card)] border-[var(--border-card)] text-[var(--text-primary)] hover:border-[#c9a747] hover:text-[var(--gold-text)]",
+          variant === 'destructive' && "bg-[var(--gold-badge-bg)] border-[var(--gold-badge-border)] text-[var(--gold-text)] hover:bg-[#c9a747] hover:text-[#010101]",
+          variant === 'secondary' && "bg-[var(--text-primary)] border-[var(--text-primary)] text-[var(--bg-page)] hover:bg-[#c9a747] hover:border-[#c9a747] hover:text-[#010101]",
+          variant === 'ghost' && "bg-transparent border-transparent text-[var(--gold-text)] hover:bg-[var(--bg-subtle)]",
 
           className
         )}

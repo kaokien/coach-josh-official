@@ -7,7 +7,10 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/[0.12] bg-[#090909] transition-colors hover:border-[#c9a747]/40">
+    <div
+      style={{ boxShadow: 'var(--card-shadow)' }}
+      className="overflow-hidden rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] transition-colors hover:border-[#c9a747]/50"
+    >
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
@@ -15,7 +18,7 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
       >
         <span
           style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-          className="font-display text-xl sm:text-2xl font-normal uppercase tracking-wide text-[#f5f5f5] pr-6"
+          className="font-display text-xl sm:text-2xl font-normal uppercase tracking-wide text-[var(--text-primary)] pr-6"
         >
           {question}
         </span>
@@ -23,7 +26,7 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
             isOpen
               ? 'border-[#c9a747] bg-[#c9a747] text-[#010101]'
-              : 'border-white/[0.14] bg-[#121212] text-[#c9a747]'
+              : 'border-[var(--border-card)] bg-[var(--bg-subtle)] text-[var(--gold-text)]'
           }`}
         >
           {isOpen ? <Minus size={16} /> : <Plus size={16} />}
@@ -32,10 +35,10 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
 
       <div
         className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? 'max-h-96 opacity-100 border-t border-white/[0.08]' : 'max-h-0 opacity-0'
+          isOpen ? 'max-h-96 opacity-100 border-t border-[var(--border-subtle)]' : 'max-h-0 opacity-0'
         }`}
       >
-        <div className="px-6 py-5 text-sm sm:text-base text-[#8f8f8f] leading-relaxed">
+        <div className="px-6 py-5 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
           {answer}
         </div>
       </div>
@@ -73,15 +76,15 @@ const FAQSection = () => {
   ];
 
   return (
-    <section className="relative border-b border-white/[0.08] bg-[#090909] px-6 py-24 md:px-12">
+    <section className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-section-alt)] px-6 py-24 md:px-12 transition-colors duration-200">
       <div className="mx-auto max-w-3xl">
         <div className="mb-12 text-center">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#c9a747]/30 bg-[#c9a747]/10 px-4 py-1 text-xs font-semibold text-[#c9a747]">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-4 py-1 text-xs font-semibold text-[var(--gold-text)]">
             Answers
           </div>
           <h2
             style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-            className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[#f5f5f5]"
+            className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
           >
             Frequently Asked <span className="text-[#c9a747]">Questions</span>
           </h2>

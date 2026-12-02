@@ -15,14 +15,49 @@
   --color-surface: #090909;
   --color-white: #f5f5f5;
 
+  /* Semantic Theme Tokens (Dark default) */
+  --bg-page: #010101;
+  --bg-section-alt: #090909;
+  --bg-card: #090909;
+  --bg-card-hover: #0d0d0d;
+  --bg-subtle: #121212;
+  --bg-header: rgba(1, 1, 1, 0.9);
+  --text-primary: #f5f5f5;
+  --text-secondary: rgba(245, 245, 245, 0.9);
+  --text-muted: #8f8f8f;
+  --border-card: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --gold-text: #c9a747;
+  --gold-badge-bg: rgba(201, 167, 71, 0.14);
+  --gold-badge-border: rgba(201, 167, 71, 0.35);
+  --card-shadow: none;
+
   /* Backgrounds */
-  --background: #010101;
-  --foreground: #f5f5f5;
+  --background: var(--bg-page);
+  --foreground: var(--text-primary);
 
   /* Fonts */
   --font-display: var(--font-bebas), 'Bebas Neue', sans-serif;
   --font-body: var(--font-barlow), 'Barlow', sans-serif;
   --font-sans: var(--font-barlow), 'Barlow', sans-serif;
+}
+
+:root[data-theme="light"] {
+  --bg-page: #F8FAFC;
+  --bg-section-alt: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-header: rgba(248, 250, 252, 0.92);
+  --text-primary: #0F172A;
+  --text-secondary: #1E293B;
+  --text-muted: #475569;
+  --border-card: rgba(226, 232, 240, 0.95);
+  --border-subtle: #E2E8F0;
+  --gold-text: #9a7b24;
+  --gold-badge-bg: rgba(201, 167, 71, 0.16);
+  --gold-badge-border: rgba(201, 167, 71, 0.45);
+  --card-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
 }
 
 /* ============================================

@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 
 const HeroSection = () => {
   return (
-    <section className="relative overflow-hidden bg-[#010101] border-b border-white/[0.08] px-6 pt-28 pb-20 md:px-12">
+    <section className="relative overflow-hidden bg-[var(--bg-page)] border-b border-[var(--border-subtle)] px-6 pt-28 pb-20 md:px-12 transition-colors duration-200">
       {/* Subtle gold ambient glow */}
       <div
         className="pointer-events-none absolute -top-24 right-0 h-[500px] w-[500px] rounded-full opacity-15 blur-[140px]"
@@ -18,19 +18,19 @@ const HeroSection = () => {
         {/* ── LEFT: TEXT COLUMN ── */}
         <div className="flex-1 flex flex-col gap-6 order-last lg:order-first">
           {/* Pill badge */}
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#c9a747]/35 bg-[#c9a747]/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#c9a747]">
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-4 py-1.5 text-xs font-semibold tracking-wide text-[var(--gold-text)]">
             <span className="h-2 w-2 rounded-full bg-[#c9a747] animate-pulse" />
             Boxing Coach · 700K+ Followers · Hamden, CT
           </div>
 
           {/* Headline */}
           <div>
-            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#8f8f8f] mb-2">
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[var(--text-muted)] mb-2">
               Coach Josh Official
             </p>
             <h1
               style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-              className="font-display text-6xl sm:text-7xl lg:text-[96px] font-normal uppercase leading-[0.88] tracking-wide text-[#f5f5f5]"
+              className="font-display text-6xl sm:text-7xl lg:text-[96px] font-normal uppercase leading-[0.88] tracking-wide text-[var(--text-primary)]"
             >
               Fight IQ
               <br />
@@ -40,7 +40,7 @@ const HeroSection = () => {
           </div>
 
           {/* Sub-copy */}
-          <p className="text-base sm:text-lg text-[#8f8f8f] max-w-lg leading-relaxed">
+          <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-lg leading-relaxed">
             Stop throwing arm punches. Master the slip, the shift, and the science of striking. The same methodology behind 150M+ views, now structured into complete self-paced courses and 1-on-1 coaching.
           </p>
 
@@ -55,49 +55,49 @@ const HeroSection = () => {
           </div>
 
           {/* Stats bar */}
-          <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-6 border-t border-white/[0.1] pt-6">
+          <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-6 border-t border-[var(--border-subtle)] pt-6">
             <div>
               <div
                 style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-                className="font-display text-4xl font-normal tracking-wide text-[#c9a747]"
+                className="font-display text-4xl font-normal tracking-wide text-[var(--gold-text)]"
               >
                 700K+
               </div>
-              <div className="text-xs font-medium text-[#8f8f8f]">Followers</div>
+              <div className="text-xs font-medium text-[var(--text-muted)]">Followers</div>
             </div>
             <div>
               <div
                 style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-                className="font-display text-4xl font-normal tracking-wide text-[#c9a747]"
+                className="font-display text-4xl font-normal tracking-wide text-[var(--gold-text)]"
               >
                 150M+
               </div>
-              <div className="text-xs font-medium text-[#8f8f8f]">Social Media Views</div>
+              <div className="text-xs font-medium text-[var(--text-muted)]">Social Media Views</div>
             </div>
             <div>
               <div
                 style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-                className="font-display text-4xl font-normal tracking-wide text-[#c9a747]"
+                className="font-display text-4xl font-normal tracking-wide text-[var(--gold-text)]"
               >
                 200+
               </div>
-              <div className="text-xs font-medium text-[#8f8f8f]">Athletes Trained</div>
+              <div className="text-xs font-medium text-[var(--text-muted)]">Athletes Trained</div>
             </div>
             <div>
               <div
                 style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-                className="font-display text-4xl font-normal tracking-wide text-[#c9a747]"
+                className="font-display text-4xl font-normal tracking-wide text-[var(--gold-text)]"
               >
                 5.0 ★
               </div>
-              <div className="text-xs font-medium text-[#8f8f8f]">37+ Google Reviews</div>
+              <div className="text-xs font-medium text-[var(--text-muted)]">37+ Google Reviews</div>
             </div>
           </div>
         </div>
 
         {/* ── RIGHT: IMAGE FRAME ── */}
         <div className="relative lg:w-[420px] xl:w-[460px] w-full shrink-0 order-first lg:order-last">
-          <div className="relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#090909] h-[340px] sm:h-[420px] lg:h-auto lg:[aspect-ratio:3/4] shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+          <div className="relative overflow-hidden rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] h-[340px] sm:h-[420px] lg:h-auto lg:[aspect-ratio:3/4] shadow-[0_20px_50px_rgba(0,0,0,0.28)]">
             <Image
               src="/coach-josh-hero.webp"
               alt="Coach Josh, Boxing Coach"

@@ -151,20 +151,20 @@ const ProgramsSection = () => {
   };
 
   return (
-    <section id="programs" className="relative bg-[#010101] px-6 py-24 md:px-12">
+    <section id="programs" className="relative bg-[var(--bg-page)] px-6 py-24 md:px-12 transition-colors duration-200">
       <div className="mx-auto max-w-6xl">
         {/* ─── 1. DIGITAL COURSES ─── */}
         <div className="text-center mb-12">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#c9a747]/30 bg-[#c9a747]/10 px-3.5 py-1 text-xs font-semibold text-[#c9a747]">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-3.5 py-1 text-xs font-semibold text-[var(--gold-text)]">
             Self-Paced Training · Lifetime Access
           </div>
           <h2
             style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-            className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[#f5f5f5]"
+            className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
           >
             Digital Courses
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-[#8f8f8f] max-w-xl mx-auto">
+          <p className="mt-2 text-sm sm:text-base text-[var(--text-muted)] max-w-xl mx-auto">
             Instant access to Coach Josh&apos;s step-by-step boxing curriculums and follow-along workouts.
           </p>
         </div>
@@ -176,14 +176,15 @@ const ProgramsSection = () => {
               href={course.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`group flex flex-col overflow-hidden rounded-2xl border bg-[#090909] transition-all duration-200 ${
+              style={{ boxShadow: 'var(--card-shadow)' }}
+              className={`group flex flex-col overflow-hidden rounded-2xl border bg-[var(--bg-card)] transition-all duration-200 ${
                 course.featured
-                  ? 'border-[#c9a747]/35 hover:border-[#c9a747] hover:bg-[#0d0d0d]'
-                  : 'border-white/[0.12] hover:border-[#c9a747]/50 hover:bg-[#0d0d0d]'
+                  ? 'border-[#c9a747]/45 hover:border-[#c9a747] hover:bg-[var(--bg-card-hover)]'
+                  : 'border-[var(--border-card)] hover:border-[#c9a747]/70 hover:bg-[var(--bg-card-hover)]'
               }`}
             >
               {/* Full-Width 16:9 Course Thumbnail */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/[0.08] bg-[#121212]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-white">
                 <Image
                   src={course.thumbnail}
                   alt={course.title}
@@ -202,13 +203,13 @@ const ProgramsSection = () => {
                   <div className="flex items-start justify-between gap-3">
                     <h3
                       style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-                      className="font-display text-2xl sm:text-3xl font-normal uppercase tracking-wide leading-tight text-[#f5f5f5]"
+                      className="font-display text-2xl sm:text-3xl font-normal uppercase tracking-wide leading-tight text-[var(--text-primary)]"
                     >
                       {course.title}
                     </h3>
                     <div className="flex items-baseline gap-2 shrink-0">
                       {course.originalPrice && (
-                        <span className="text-sm font-medium text-[#8f8f8f]/60 line-through">
+                        <span className="text-sm font-medium text-[var(--text-muted)]/60 line-through">
                           {course.originalPrice}
                         </span>
                       )}
@@ -217,13 +218,13 @@ const ProgramsSection = () => {
                       </span>
                     </div>
                   </div>
-                  <p className="mt-2 text-sm text-[#8f8f8f] leading-relaxed">
+                  <p className="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">
                     {course.description}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
-                  <span className="text-xs font-medium text-[#8f8f8f]">
+                <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3">
+                  <span className="text-xs font-medium text-[var(--text-muted)]">
                     One-time · Lifetime access
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#c9a747] px-5 py-2 text-xs font-bold uppercase tracking-wide text-[#010101] transition-colors group-hover:bg-[#efd689]">
@@ -236,24 +237,27 @@ const ProgramsSection = () => {
         </div>
 
         {/* Interactive Striking Blueprint Digital Guide (Existing Member / Checkout Bar) */}
-        <div className="mt-6 rounded-2xl border border-white/[0.12] bg-[#090909] p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <div
+          style={{ boxShadow: 'var(--card-shadow)' }}
+          className="mt-6 rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5"
+        >
           <div className="flex items-start sm:items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#c9a747]/30 bg-[#121212] text-[#c9a747]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--gold-badge-border)] bg-[var(--bg-subtle)] text-[var(--gold-text)]">
               <BookOpen size={22} />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h3
                   style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-                  className="font-display text-2xl font-normal uppercase tracking-wide text-[#f5f5f5]"
+                  className="font-display text-2xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
                 >
                   Striking Blueprint Digital Manual
                 </h3>
-                <span className="rounded-full bg-[#121212] border border-white/[0.1] px-2.5 py-0.5 text-[11px] font-semibold text-[#8f8f8f]">
+                <span className="rounded-full bg-[var(--bg-subtle)] border border-[var(--border-subtle)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--text-muted)]">
                   Interactive E-Book
                 </span>
               </div>
-              <p className="mt-1 text-xs sm:text-sm text-[#8f8f8f] max-w-2xl">
+              <p className="mt-1 text-xs sm:text-sm text-[var(--text-muted)] max-w-2xl">
                 Complete technical manual covering footwork drills, heavy bag workouts, head movement, 4x/week strength program, and printable logs.
               </p>
             </div>
@@ -262,7 +266,7 @@ const ProgramsSection = () => {
           <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end shrink-0">
             <div className="flex items-baseline gap-1">
               <span className="text-xl sm:text-2xl font-bold text-[#c9a747]">$49</span>
-              <span className="text-xs text-[#8f8f8f]">one-time</span>
+              <span className="text-xs text-[var(--text-muted)]">one-time</span>
             </div>
             {hasAccess ? (
               <a
@@ -276,7 +280,7 @@ const ProgramsSection = () => {
                 type="button"
                 onClick={handleBlueprintCheckout}
                 disabled={isCheckoutLoading}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#c9a747]/50 bg-[#121212] px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-[#c9a747] hover:bg-[#c9a747] hover:text-[#010101] transition-colors disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#c9a747]/50 bg-[var(--bg-subtle)] px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-[var(--gold-text)] hover:bg-[#c9a747] hover:text-[#010101] transition-colors disabled:opacity-50"
               >
                 {isCheckoutLoading ? (
                   <>
@@ -298,12 +302,12 @@ const ProgramsSection = () => {
             <div>
               <h2
                 style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-                className="font-display text-4xl md:text-5xl font-normal uppercase tracking-wide text-[#f5f5f5]"
+                className="font-display text-4xl md:text-5xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
               >
                 In-Person Seminar (Florida)
               </h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c9a747]/30 bg-[#c9a747]/15 px-3 py-1 text-xs font-semibold text-[#c9a747]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-3 py-1 text-xs font-semibold text-[var(--gold-text)]">
               <Clock size={12} /> Limited to 20 Spots
             </span>
           </div>
@@ -312,7 +316,7 @@ const ProgramsSection = () => {
             href="https://calendly.com/coachjoshofficial-playersclubllc/coachjosh-boxing-intensive-tampa-90-minutes"
             target="_blank"
             rel="noopener noreferrer"
-            className="group block overflow-hidden rounded-2xl border border-[#c9a747]/45 bg-[#090909] shadow-[0_4px_24px_rgba(201,167,71,0.08)] transition-all duration-200 hover:border-[#c9a747] hover:bg-[#0d0d0d]"
+            className="group block overflow-hidden rounded-2xl border border-[#c9a747]/55 bg-[var(--bg-card)] shadow-[0_4px_24px_rgba(201,167,71,0.1)] transition-all duration-200 hover:border-[#c9a747] hover:bg-[var(--bg-card-hover)]"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Seminar Image */}
@@ -342,22 +346,22 @@ const ProgramsSection = () => {
                   <div className="flex items-start justify-between gap-3">
                     <h3
                       style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-                      className="font-display text-3xl md:text-4xl font-normal uppercase tracking-wide text-[#f5f5f5]"
+                      className="font-display text-3xl md:text-4xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
                     >
                       Tampa Boxing Intensive
                     </h3>
                     <div className="flex items-baseline gap-1 shrink-0">
                       <span className="text-2xl sm:text-3xl font-bold text-[#c9a747]">$60</span>
-                      <span className="text-xs text-[#8f8f8f]">/person</span>
+                      <span className="text-xs text-[var(--text-muted)]">/person</span>
                     </div>
                   </div>
-                  <p className="mt-3 text-sm sm:text-base text-[#8f8f8f] leading-relaxed">
+                  <p className="mt-3 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
                     90-minute hands-on seminar covering combinations, footwork, slips, counters, and live technique corrections with Coach Josh. Limited to 20 spots per session.
                   </p>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#121212] border border-white/[0.08] px-3 py-1.5 text-xs font-medium text-[#f5f5f5]">
+                <div className="mt-6 pt-5 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]">
                     <Calendar size={13} className="text-[#c9a747]" />
                     Dec 12, Dec 14 &amp; Dec 16 · Timed Sessions
                   </span>
@@ -371,18 +375,18 @@ const ProgramsSection = () => {
         </div>
 
         {/* ─── 3. 1-ON-1 ONLINE COACHING TIERS ─── */}
-        <div id="coaching" className="mt-24 pt-16 border-t border-white/[0.08]">
+        <div id="coaching" className="mt-24 pt-16 border-t border-[var(--border-subtle)]">
           <div className="text-center mb-12">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#c9a747]/30 bg-[#c9a747]/10 px-3.5 py-1 text-xs font-semibold text-[#c9a747]">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-3.5 py-1 text-xs font-semibold text-[var(--gold-text)]">
               Direct Access to Coach Josh
             </div>
             <h2
               style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[#f5f5f5]"
+              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
             >
               1-on-1 Online Coaching
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#8f8f8f] max-w-xl mx-auto">
+            <p className="mt-2 text-sm sm:text-base text-[var(--text-muted)] max-w-xl mx-auto">
               Personal training plans, live coaching calls, and video review. Pick the tier that matches your training pace.
             </p>
           </div>
@@ -391,10 +395,11 @@ const ProgramsSection = () => {
             {COACHING_TIERS.map((tier) => (
               <div
                 key={tier.title}
+                style={{ boxShadow: tier.popular ? '0 8px 30px rgba(201,167,71,0.12)' : 'var(--card-shadow)' }}
                 className={`relative flex flex-col justify-between rounded-2xl border p-6 sm:p-7 transition-all duration-200 ${
                   tier.popular
-                    ? 'border-[#c9a747]/60 bg-[#090909] shadow-[0_8px_30px_rgba(201,167,71,0.12)]'
-                    : 'border-white/[0.12] bg-[#090909] hover:border-[#c9a747]/40'
+                    ? 'border-[#c9a747]/70 bg-[var(--bg-card)]'
+                    : 'border-[var(--border-card)] bg-[var(--bg-card)] hover:border-[#c9a747]/50'
                 }`}
               >
                 {tier.popular && (
@@ -406,28 +411,28 @@ const ProgramsSection = () => {
                   <div className="flex items-center justify-between gap-2">
                     <h3
                       style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-                      className="font-display text-3xl font-normal uppercase tracking-wide text-[#f5f5f5]"
+                      className="font-display text-3xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
                     >
                       {tier.title}
                     </h3>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                         tier.popular
-                          ? 'bg-[#c9a747]/15 text-[#c9a747] border border-[#c9a747]/30'
-                          : 'bg-[#121212] text-[#8f8f8f] border border-white/[0.08]'
+                          ? 'bg-[var(--gold-badge-bg)] text-[var(--gold-text)] border border-[var(--gold-badge-border)]'
+                          : 'bg-[var(--bg-subtle)] text-[var(--text-muted)] border border-[var(--border-subtle)]'
                       }`}
                     >
                       {tier.cadence}
                     </span>
                   </div>
 
-                  <p className="mt-3 text-sm text-[#8f8f8f] leading-relaxed">
+                  <p className="mt-3 text-sm text-[var(--text-muted)] leading-relaxed">
                     {tier.description}
                   </p>
 
                   <ul className="mt-6 space-y-2.5">
                     {tier.features.map((feature) => (
-                      <li key={feature} className="flex items-center gap-2.5 text-sm text-[#f5f5f5]/90">
+                      <li key={feature} className="flex items-center gap-2.5 text-sm text-[var(--text-secondary)]">
                         <Check size={15} className="text-[#c9a747] shrink-0" />
                         <span>{feature}</span>
                       </li>
@@ -435,12 +440,12 @@ const ProgramsSection = () => {
                   </ul>
                 </div>
 
-                <div className="mt-8 pt-5 border-t border-white/[0.08]">
+                <div className="mt-8 pt-5 border-t border-[var(--border-subtle)]">
                   <div className="mb-4 flex items-baseline gap-1">
-                    <span className="text-3xl font-bold tracking-tight text-[#f5f5f5]">
+                    <span className="text-3xl font-bold tracking-tight text-[var(--text-primary)]">
                       {tier.price}
                     </span>
-                    <span className="text-xs font-medium text-[#8f8f8f]">/month</span>
+                    <span className="text-xs font-medium text-[var(--text-muted)]">/month</span>
                   </div>
                   <a
                     href={tier.href}
@@ -449,7 +454,7 @@ const ProgramsSection = () => {
                     className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wide transition-colors ${
                       tier.popular
                         ? 'bg-[#c9a747] text-[#010101] hover:bg-[#efd689]'
-                        : 'border border-[#c9a747]/40 bg-[#121212] text-[#c9a747] hover:bg-[#c9a747] hover:text-[#010101]'
+                        : 'border border-[#c9a747]/50 bg-[var(--bg-subtle)] text-[var(--gold-text)] hover:bg-[#c9a747] hover:text-[#010101]'
                     }`}
                   >
                     Apply now <ArrowUpRight size={15} />
@@ -461,25 +466,28 @@ const ProgramsSection = () => {
 
           {/* ─── 1:1 PRIVATE SESSION CTA ─── */}
           <div className="mx-auto mt-10 max-w-4xl">
-            <div className="rounded-2xl border border-white/[0.12] bg-[#090909] p-6 sm:p-7 flex flex-col md:flex-row items-center gap-6">
-              <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl border border-[#c9a747]/30 bg-[#121212] text-[#c9a747]">
+            <div
+              style={{ boxShadow: 'var(--card-shadow)' }}
+              className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] p-6 sm:p-7 flex flex-col md:flex-row items-center gap-6"
+            >
+              <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl border border-[var(--gold-badge-border)] bg-[var(--bg-subtle)] text-[var(--gold-text)]">
                 <Video size={26} />
               </div>
               <div className="flex-1 text-center md:text-left">
                 <h3
                   style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-                  className="font-display text-2xl sm:text-3xl font-normal uppercase tracking-wide text-[#f5f5f5]"
+                  className="font-display text-2xl sm:text-3xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
                 >
                   Single 1:1 Private Session
                 </h3>
-                <p className="mt-1 text-sm text-[#8f8f8f] leading-relaxed">
+                <p className="mt-1 text-sm text-[var(--text-muted)] leading-relaxed">
                   Not ready for a monthly commitment? Book a single 45-minute live online private session with Coach Josh.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row md:flex-col items-center gap-3 flex-shrink-0">
                 <div className="flex items-baseline gap-1">
                   <span className="text-2xl sm:text-3xl font-bold text-[#c9a747]">$100</span>
-                  <span className="text-xs font-medium text-[#8f8f8f]">/session</span>
+                  <span className="text-xs font-medium text-[var(--text-muted)]">/session</span>
                 </div>
                 <a
                   href={BOOKING_LINK}

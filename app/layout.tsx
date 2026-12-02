@@ -4,6 +4,7 @@ import { Oswald, Courier_Prime, Bebas_Neue, Barlow } from "next/font/google";
 import { ClerkProvider } from '@clerk/nextjs';
 import ServiceWorkerRegistration from '@/components/pwa/service-worker-registration';
 import CookieNotice from '@/components/cookie-notice';
+import { ThemeProvider } from '@/components/theme-provider';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import "./globals.css";
@@ -236,8 +237,10 @@ export default function RootLayout({
             Skip to main content
           </a>
           <ServiceWorkerRegistration />
-          {children}
-          <CookieNotice />
+          <ThemeProvider>
+            {children}
+            <CookieNotice />
+          </ThemeProvider>
           <Analytics />
           <SpeedInsights />
         </body>

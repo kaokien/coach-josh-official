@@ -33,10 +33,10 @@ export default function CookieNotice() {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 animate-slide-up">
       <div className="mx-auto max-w-7xl px-4 pb-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 rounded-2xl border border-white/[0.12] bg-[#090909]/95 backdrop-blur-md px-5 py-4 shadow-2xl">
-          <p className="text-sm text-[#8f8f8f] flex-1">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)]/95 backdrop-blur-md px-5 py-4 shadow-2xl">
+          <p className="text-sm text-[var(--text-muted)] flex-1">
             This site uses essential cookies for login and analytics to improve your experience.{' '}
-            <Link href="/privacy" className="text-[#c9a747] hover:text-[#efd689] underline">
+            <Link href="/privacy" className="text-[var(--gold-text)] hover:text-[#c9a747] underline">
               Privacy Policy
             </Link>
           </p>
