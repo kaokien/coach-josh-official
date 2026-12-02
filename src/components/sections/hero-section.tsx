@@ -103,7 +103,8 @@ const HeroSection = () => {
               alt="Coach Josh, Boxing Coach"
               fill
               sizes="(max-width: 1024px) 100vw, 460px"
-              className="object-cover object-top"
+              quality={90}
+              className="object-cover object-[50%_42%]"
               priority
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#010101]/80 via-transparent to-transparent pointer-events-none" />

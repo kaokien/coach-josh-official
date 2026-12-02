@@ -93,10 +93,11 @@ export default function AboutPage() {
                 <div className="relative z-10 border-4 border-[#0F172A] overflow-hidden h-[320px] sm:h-[400px] lg:h-auto lg:[aspect-ratio:3/4]">
                   <Image
                     src="/coach-josh-hero.webp"
-                    alt="Coach Josh — Professional Boxing Coach"
+                    alt="Coach Josh, Professional Boxing Coach"
                     fill
                     sizes="(max-width: 1024px) 100vw, 420px"
-                    className="object-cover object-top"
+                    quality={90}
+                    className="object-cover object-[50%_42%]"
                     priority
                   />
                   <div className="absolute inset-0 bg-[#2563EB]/10 mix-blend-multiply pointer-events-none" />
