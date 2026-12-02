@@ -20,8 +20,8 @@ export default function RecentUploads() {
 
   useEffect(() => {
     fetch('/api/youtube')
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         if (data.videos) {
           setVideos(data.videos.slice(0, 4));
         } else {
@@ -29,7 +29,7 @@ export default function RecentUploads() {
         }
         setLoading(false);
       })
-      .catch(err => {
+      .catch((err) => {
         console.error('Failed to load videos:', err);
         setError(true);
         setLoading(false);
@@ -37,16 +37,18 @@ export default function RecentUploads() {
   }, []);
 
   return (
-    <section className="w-full bg-[#FFFFFF] py-16 px-6 md:px-12 border-t-2 border-[#0F172A]">
-      <div className="max-w-7xl mx-auto">
-
+    <section className="w-full bg-[#010101] py-20 px-6 md:px-12">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <div className="mb-2 inline-flex items-center gap-2 border border-[#0F172A] bg-white px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#0F172A]">
-              <Play size={12} className="text-[#2563EB]" /> Fresh Content
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#c9a747]/30 bg-[#c9a747]/10 px-3.5 py-1 text-xs font-semibold text-[#c9a747]">
+              <Play size={12} /> Fresh Content
             </div>
-            <h2 className="font-display text-4xl uppercase text-[#0F172A]">
+            <h2
+              style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+              className="font-display text-4xl md:text-5xl font-normal uppercase tracking-wide text-[#f5f5f5]"
+            >
               Latest Uploads
             </h2>
           </div>
@@ -54,7 +56,7 @@ export default function RecentUploads() {
             href="https://www.youtube.com/@Coachjoshofficial"
             target="_blank"
             rel="noreferrer"
-            className="font-body text-sm font-bold text-[#2D4A73] hover:text-[#0F172A] transition-colors flex items-center gap-2"
+            className="text-sm font-semibold text-[#c9a747] hover:text-[#efd689] transition-colors flex items-center gap-1.5"
           >
             View Channel <ExternalLink size={14} />
           </a>
@@ -63,45 +65,45 @@ export default function RecentUploads() {
         {/* Content Grid */}
         {loading ? (
           <div className="flex h-40 items-center justify-center">
-            <Loader2 className="animate-spin text-[#0F172A]" size={32} />
+            <Loader2 className="animate-spin text-[#c9a747]" size={28} />
           </div>
         ) : error ? (
-          <div className="text-center py-12 border-2 border-[#0F172A] bg-white">
-            <p className="font-body text-[#0F172A]/60">
+          <div className="text-center py-12 rounded-2xl border border-white/[0.12] bg-[#090909]">
+            <p className="text-sm text-[#8f8f8f]">
               Unable to load videos.{' '}
               <a
                 href="https://www.youtube.com/@Coachjoshofficial"
                 target="_blank"
                 rel="noreferrer"
-                className="text-[#2563EB] underline"
+                className="text-[#c9a747] hover:text-[#efd689] underline"
               >
-                Visit channel →
+                Visit channel &rarr;
               </a>
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {videos.map((video) => (
               <a
                 key={video.id}
                 href={video.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col bg-white border-2 border-[#0F172A] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-300 cursor-pointer"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#090909] hover:border-[#c9a747]/50 hover:bg-[#0d0d0d] transition-all duration-200 cursor-pointer"
               >
                 {/* Thumbnail */}
-                <div className="relative aspect-video w-full overflow-hidden border-b-2 border-[#0F172A] bg-gray-200 pointer-events-none">
+                <div className="relative aspect-video w-full overflow-hidden border-b border-white/[0.08] bg-[#121212] pointer-events-none">
                   <Image
                     src={video.thumbnail}
                     alt={video.title}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
                   {/* Play Button Overlay */}
-                  <div className="absolute inset-0 bg-[#2563EB]/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <div className="bg-white border-2 border-[#0F172A] p-3 rounded-full">
-                      <Play size={24} className="text-[#0F172A] fill-[#0F172A]" />
+                  <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div className="bg-[#c9a747] p-2.5 rounded-full">
+                      <Play size={18} className="text-[#010101] fill-[#010101]" />
                     </div>
                   </div>
                 </div>
@@ -109,15 +111,15 @@ export default function RecentUploads() {
                 {/* Text Info */}
                 <div className="p-4 flex flex-col flex-1 justify-between pointer-events-none">
                   <div>
-                    <h3 className="font-display text-lg leading-tight text-[#0F172A] line-clamp-2 mb-2 group-hover:text-[#2563EB] transition-colors">
+                    <h3 className="text-sm font-semibold leading-snug text-[#f5f5f5] line-clamp-2 mb-1.5 group-hover:text-[#c9a747] transition-colors">
                       {video.title}
                     </h3>
-                    <p className="font-body text-xs text-[#0F172A]/60 line-clamp-2 mb-4">
+                    <p className="text-xs text-[#8f8f8f] line-clamp-2 mb-3">
                       {video.description}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#0F172A]/40 font-body pt-3 border-t border-[#0F172A]/10">
-                    <Clock size={12} />
+                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#8f8f8f]/70 pt-3 border-t border-white/[0.08]">
+                    <Clock size={12} className="text-[#c9a747]" />
                     <span>{video.date}</span>
                   </div>
                 </div>

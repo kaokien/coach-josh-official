@@ -427,6 +427,16 @@ export default function LinksPage() {
           />
 
           <CourseCard
+            href="https://coachjosh1.gumroad.com/l/boxing-self-defense-fundamentals"
+            title="Boxing & Self-Defense Fundamentals"
+            description="28-minute complete beginner course with slow-mo biomechanics. No gear needed."
+            price="$49"
+            thumbnail="/images/courses/self-defense-fundamentals.png"
+            ctaText="Buy now"
+            isLight={isLight}
+          />
+
+          <CourseCard
             href="https://coachjosh1.gumroad.com/l/cayuxl"
             title="Partner Drills"
             description="20-minute follow-along workout for two."

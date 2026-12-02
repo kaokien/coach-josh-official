@@ -41,7 +41,7 @@ const barlow = Barlow({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0F172A',
+  themeColor: '#010101',
 };
 
 export const metadata: Metadata = {
@@ -115,18 +115,19 @@ export default function RootLayout({
     <ClerkProvider
       appearance={{
         variables: {
-          colorPrimary: "#2563EB",
-          colorBackground: "#FFFFFF",
-          colorText: "#0F172A",
-          colorInputBackground: "#FFFFFF",
-          borderRadius: "0px", // Brutalist style
+          colorPrimary: "#c9a747",
+          colorBackground: "#090909",
+          colorText: "#f5f5f5",
+          colorInputBackground: "#121212",
+          colorInputText: "#f5f5f5",
+          borderRadius: "12px",
         },
         elements: {
-          card: "border-2 border-[#0F172A] shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]",
-          formButtonPrimary: "bg-[#2563EB] hover:bg-[#2563EB]/90 border-2 border-[#0F172A] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]",
-          formFieldInput: "border-2 border-[#0F172A] rounded-none",
-          headerTitle: "font-display",
-          headerSubtitle: "font-body",
+          card: "border border-white/[0.12] bg-[#090909] shadow-2xl",
+          formButtonPrimary: "bg-[#c9a747] hover:bg-[#efd689] text-[#010101] font-bold rounded-full",
+          formFieldInput: "border border-white/[0.14] bg-[#121212] text-[#f5f5f5] rounded-xl",
+          headerTitle: "font-display tracking-wide",
+          headerSubtitle: "font-body text-[#8f8f8f]",
         },
       }}
     >
@@ -230,7 +231,7 @@ export default function RootLayout({
           {/* Skip to main content link for keyboard/screen reader users */}
           <a
             href="#main-content"
-            className="absolute -top-10 left-4 z-[100] bg-[#0F172A] text-white px-4 py-2 border-2 border-[#2563EB] font-display uppercase text-sm transition-all focus:top-4"
+            className="absolute -top-10 left-4 z-[100] bg-[#090909] text-[#f5f5f5] px-4 py-2 border border-[#c9a747] rounded-full font-display uppercase text-sm tracking-wider transition-all focus:top-4"
           >
             Skip to main content
           </a>

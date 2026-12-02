@@ -1,27 +1,29 @@
 import React from 'react';
 import { Youtube, Play, ArrowUpRight } from 'lucide-react';
 
-
 export function FreeSamplerSection() {
   return (
-    <section id="free" className="relative border-t-2 border-[#0F172A] bg-[#0F172A] px-6 py-24 md:px-12">
+    <section id="free" className="relative border-b border-white/[0.08] bg-[#010101] px-6 py-24 md:px-12">
       <div className="mx-auto max-w-4xl text-center">
         <div className="animate-fade-in-up">
-          <div className="mb-6 inline-flex items-center gap-2 border-2 border-[#DC2626] bg-[#DC2626]/20 px-4 py-2 font-display text-sm font-bold uppercase tracking-widest text-[#DC2626]">
-            <Youtube size={16} /> Free Training
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#c9a747]/30 bg-[#c9a747]/10 px-4 py-1.5 text-xs font-semibold text-[#c9a747]">
+            <Youtube size={15} /> Free Training
           </div>
 
-          <h2 className="font-display text-5xl md:text-7xl uppercase text-white leading-none">
-            The Warm-Up<br />
-            <span className="text-[#2563EB]">Champions Use</span>
+          <h2
+            style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+            className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[#f5f5f5] leading-none"
+          >
+            The Warm-Up{' '}
+            <span className="text-[#c9a747]">Champions Use</span>
           </h2>
 
-          <p className="font-body mt-6 text-xl text-white/80 max-w-2xl mx-auto">
-            The complete boxing warm-up routine used by elite fighters — based on the legendary Soviet-style boxing system. Watch it free on YouTube.
+          <p className="mt-4 text-base sm:text-lg text-[#8f8f8f] max-w-2xl mx-auto leading-relaxed">
+            The complete boxing warm-up routine used by elite fighters, based on the Soviet-style boxing system. Watch it free on YouTube.
           </p>
 
           {/* Video Embed */}
-          <div className="mt-10 mx-auto max-w-3xl border-4 border-[#0F172A] shadow-[8px_8px_0px_0px_rgba(37,99,235,1)] overflow-hidden">
+          <div className="mt-10 mx-auto max-w-3xl rounded-2xl border border-white/[0.12] bg-[#090909] overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.5)]">
             <div className="relative" style={{ paddingBottom: '56.25%' }}>
               <iframe
                 className="absolute inset-0 w-full h-full"
@@ -37,13 +39,13 @@ export function FreeSamplerSection() {
             href="https://www.youtube.com/watch?v=M4uyfBR7H1I"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-3 border-2 border-white bg-[#DC2626] px-8 py-4 font-display text-lg uppercase tracking-widest text-white shadow-[4px_4px_0px_0px_rgba(255,255,255,0.3)] hover:bg-[#DC2626]/80 hover:translate-x-[2px] hover:translate-y-[2px] transition-all"
+            className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[#c9a747] px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wide text-[#010101] hover:bg-[#efd689] transition-colors"
           >
-            <Play size={20} /> Watch on YouTube <ArrowUpRight size={18} />
+            <Play size={16} /> Watch on YouTube <ArrowUpRight size={16} />
           </a>
 
-          <p className="font-body mt-4 text-sm text-white/50">
-            50K subscribers • Boxing Fundamentals 101
+          <p className="mt-4 text-xs text-[#8f8f8f]">
+            Boxing Fundamentals 101 · Free on YouTube
           </p>
         </div>
       </div>

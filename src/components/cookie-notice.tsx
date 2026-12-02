@@ -33,16 +33,16 @@ export default function CookieNotice() {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 animate-slide-up">
       <div className="mx-auto max-w-7xl px-4 pb-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 border-2 border-[#0F172A] bg-[#0F172A] px-5 py-4 shadow-[4px_4px_0px_0px_#2563EB]">
-          <p className="font-body text-sm text-white/80 flex-1">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 rounded-2xl border border-white/[0.12] bg-[#090909]/95 backdrop-blur-md px-5 py-4 shadow-2xl">
+          <p className="text-sm text-[#8f8f8f] flex-1">
             This site uses essential cookies for login and analytics to improve your experience.{' '}
-            <Link href="/privacy" className="text-[#2563EB] hover:underline">
+            <Link href="/privacy" className="text-[#c9a747] hover:text-[#efd689] underline">
               Privacy Policy
             </Link>
           </p>
           <button
             onClick={dismiss}
-            className="shrink-0 border-2 border-white/20 bg-white/10 px-5 py-2 font-display text-xs uppercase tracking-widest text-white hover:bg-white hover:text-[#0F172A] transition-all"
+            className="shrink-0 rounded-full bg-[#c9a747] px-5 py-2 text-xs font-bold uppercase tracking-wide text-[#010101] hover:bg-[#efd689] transition-colors"
           >
             Got It
           </button>

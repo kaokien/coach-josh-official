@@ -31,14 +31,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled || isLoading}
         onClick={handleClick}
         className={cn(
-          "group relative flex items-center justify-center gap-3 border-2 font-bold uppercase tracking-widest transition-all duration-300 px-8 py-5 text-lg shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] disabled:opacity-50 disabled:cursor-not-allowed",
+          "group relative inline-flex items-center justify-center gap-2.5 rounded-full border font-bold uppercase tracking-wide transition-all duration-200 px-7 py-3.5 text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed",
 
-          // Variants
-          variant === 'default' && "bg-[#2563EB] border-[#0F172A] text-white hover:bg-[#2563EB]/90",
-          variant === 'outline' && "bg-transparent border-[#0F172A] text-[#0F172A] hover:bg-white",
-          variant === 'destructive' && "bg-[#DC2626] border-[#0F172A] text-white hover:bg-[#DC2626]/90",
-          variant === 'secondary' && "bg-white border-white text-[#2563EB] hover:bg-[#FFFFFF]",
-          variant === 'ghost' && "bg-white border-transparent text-[#2563EB] hover:bg-[#FFFFFF]",
+          // Variants (Black & Gold palette matching Links page)
+          variant === 'default' && "bg-[#c9a747] border-[#c9a747] text-[#010101] hover:bg-[#efd689] hover:border-[#efd689]",
+          variant === 'outline' && "bg-[#090909] border-white/[0.16] text-[#f5f5f5] hover:border-[#c9a747]/60 hover:text-[#c9a747]",
+          variant === 'destructive' && "bg-[#c9a747]/15 border-[#c9a747]/40 text-[#c9a747] hover:bg-[#c9a747] hover:text-[#010101]",
+          variant === 'secondary' && "bg-[#f5f5f5] border-[#f5f5f5] text-[#010101] hover:bg-[#efd689] hover:border-[#efd689]",
+          variant === 'ghost' && "bg-transparent border-transparent text-[#c9a747] hover:bg-white/[0.06]",
 
           className
         )}

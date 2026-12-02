@@ -22,7 +22,6 @@ import FAQSection from '@/components/sections/faq-section';
 // UI
 import BookingModal from '@/components/ui/booking-modal';
 import SuccessModal from '@/components/ui/success-modal';
-import PaperTexture from '@/components/ui/paper-texture';
 import Marquee from '@/components/ui/marquee';
 
 // --- Configuration & Constants ---
@@ -44,20 +43,19 @@ function LandingPageContent() {
   // 2. Main Page Layout
   return (
     <main
-      className="relative min-h-screen bg-[#FFFFFF] font-sans text-[#0F172A] selection:bg-[#2563EB] selection:text-white"
+      id="main-content"
+      style={{ fontFamily: "var(--font-barlow), 'Barlow', sans-serif" }}
+      className="relative min-h-screen bg-[#010101] text-[#f5f5f5] selection:bg-[#c9a747] selection:text-[#010101]"
     >
-
-
-      <PaperTexture />
       <Navigation />
 
       <HeroSection />
 
-      <FreeSamplerSection />
-
-      <Marquee text="HAND SPEED • FOOTWORK • POWER • DEFENSE • SLIP • ROLL • " />
-
       <ProgramsSection />
+
+      <Marquee text="HAND SPEED · FOOTWORK · POWER · DEFENSE · SLIP · ROLL · " />
+
+      <FreeSamplerSection />
 
       <CommunitySection />
 
@@ -65,7 +63,6 @@ function LandingPageContent() {
 
       {/* Proof & More */}
       <TestimonialsSection />
-
 
       <FAQSection />
 
@@ -85,7 +82,7 @@ function LandingPageContent() {
 // Wraps content in Suspense to handle useSearchParams safely
 export default function LandingPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FFFFFF]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#010101]" />}>
       <LandingPageContent />
     </Suspense>
   );
