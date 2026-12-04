@@ -1,15 +1,15 @@
 import React from 'react';
 import { Metadata } from 'next';
-import { Mail, CheckCircle2, TrendingUp, Users, Target, Video, ShieldCheck, Trophy, ArrowUpRight } from 'lucide-react';
+import { Mail, Users, Video, ShieldCheck, Trophy, ArrowUpRight } from 'lucide-react';
 import Navigation from '@/components/layout/navigation';
 import Footer from '@/components/layout/footer';
-import PaperTexture from '@/components/ui/paper-texture';
 import FAQItem from './faq-item';
 import CountUpStat from './count-up-stat';
 
 export const metadata: Metadata = {
   title: 'Partner with Coach Josh | UGC & Sponsorships',
-  description: 'Tap into 150M+ views and a highly engaged combat sports and fitness audience. Work with Coach Josh for authentic UGC, sponsorships, and paid media.',
+  description:
+    'Tap into 700K+ followers and 150M+ views with a highly engaged combat sports and fitness audience. Work with Coach Josh for authentic UGC, sponsorships, and paid media.',
   openGraph: {
     title: 'Partner with Coach Josh | UGC & Sponsorships',
     description: 'Authentic Reach. Hard-Hitting Results. Partner with Coach Josh.',
@@ -18,284 +18,461 @@ export const metadata: Metadata = {
 };
 
 const JSON_LD = {
-  "@context": "https://schema.org",
-  "@graph": [
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      "@type": "Person",
-      "@id": "https://www.coachjoshofficial.com/#coach"
+      '@type': 'Person',
+      '@id': 'https://www.coachjoshofficial.com/#coach',
     },
     {
-      "@type": "Service",
-      "name": "UGC & Brand Partnerships",
-      "description": "Authentic UGC content creation, sponsored posts, and brand partnerships for fitness, combat sports, and wellness brands.",
-      "provider": { "@id": "https://www.coachjoshofficial.com/#coach" },
-      "serviceType": "Content Creation",
-      "areaServed": "Worldwide",
-      "url": "https://www.coachjoshofficial.com/ugc"
+      '@type': 'Service',
+      name: 'UGC & Brand Partnerships',
+      description:
+        'Authentic UGC content creation, sponsored posts, and brand partnerships for fitness, combat sports, and wellness brands.',
+      provider: { '@id': 'https://www.coachjoshofficial.com/#coach' },
+      serviceType: 'Content Creation',
+      areaServed: 'Worldwide',
+      url: 'https://www.coachjoshofficial.com/ugc',
     },
     {
-      "@type": "FAQPage",
-      "mainEntity": [
+      '@type': 'FAQPage',
+      mainEntity: [
         {
-          "@type": "Question",
-          "name": "Do packages include usage rights?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, standard packages include 30-day organic usage. Paid media usage is negotiable based on the scope of the campaign."
-          }
+          '@type': 'Question',
+          name: 'Do packages include usage rights?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes, standard packages include 30-day organic usage. Paid media usage is negotiable based on the scope of the campaign.',
+          },
         },
         {
-          "@type": "Question",
-          "name": "What is the standard turnaround time?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Typically 5-7 business days from product receipt and brief approval."
-          }
+          '@type': 'Question',
+          name: 'What is the standard turnaround time?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Typically 5-7 business days from product receipt and brief approval.',
+          },
         },
         {
-          "@type": "Question",
-          "name": "Do you offer revisions?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "One round of minor editing revisions is included in all standard packages."
-          }
+          '@type': 'Question',
+          name: 'Do you offer revisions?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'One round of minor editing revisions is included in all standard packages.',
+          },
         },
         {
-          "@type": "Question",
-          "name": "Can we run whitelisted ads?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, whitelisting access (Spark Ads, Partnership Ads) is available as an add-on."
-          }
-        }
-      ]
-    }
-  ]
+          '@type': 'Question',
+          name: 'Can we run whitelisted ads?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes, whitelisting access (Spark Ads, Partnership Ads) is available as an add-on.',
+          },
+        },
+      ],
+    },
+  ],
 };
 
 const StatsBar = () => (
-  <div className="w-full overflow-hidden border-y-2 border-[#1A1A1A] bg-[#1A1A1A] py-3">
-    <div className="flex animate-marquee whitespace-nowrap font-body text-xs sm:text-sm font-bold text-[#F2E8DC] uppercase tracking-widest">
-      <span className="mx-4">150M+ TOTAL VIEWS</span> • 
-      <span className="mx-4">6+ YEARS EXP.</span> • 
-      <span className="mx-4">60.7K TIKTOK</span> • 
-      <span className="mx-4">325K IG</span> • 
-      <span className="mx-4">50K YOUTUBE</span> • 
-      <span className="mx-4">3.4M TIKTOK LIKES</span> •
-      {/* Duplicate for infinite effect */}
-      <span className="mx-4">150M+ TOTAL VIEWS</span> • 
-      <span className="mx-4">6+ YEARS EXP.</span> • 
-      <span className="mx-4">60.7K TIKTOK</span> • 
-      <span className="mx-4">325K IG</span> • 
-      <span className="mx-4">50K YOUTUBE</span> • 
-      <span className="mx-4">3.4M TIKTOK LIKES</span>
+  <div className="w-full overflow-hidden border-y border-[var(--border-subtle)] bg-[var(--bg-section-alt)] py-3.5 transition-colors duration-200">
+    <div
+      style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+      className="flex animate-marquee whitespace-nowrap font-display text-xl sm:text-2xl tracking-widest text-[var(--gold-text)] uppercase"
+    >
+      <span className="mx-5">700K+ FOLLOWERS</span> ·
+      <span className="mx-5">150M+ TOTAL VIEWS</span> ·
+      <span className="mx-5">6+ YEARS EXP.</span> ·
+      <span className="mx-5">60.7K TIKTOK</span> ·
+      <span className="mx-5">325K IG</span> ·
+      <span className="mx-5">50K YOUTUBE</span> ·
+      <span className="mx-5">3.4M TIKTOK LIKES</span> ·
+      {/* Duplicate for infinite loop */}
+      <span className="mx-5">700K+ FOLLOWERS</span> ·
+      <span className="mx-5">150M+ TOTAL VIEWS</span> ·
+      <span className="mx-5">6+ YEARS EXP.</span> ·
+      <span className="mx-5">60.7K TIKTOK</span> ·
+      <span className="mx-5">325K IG</span> ·
+      <span className="mx-5">50K YOUTUBE</span> ·
+      <span className="mx-5">3.4M TIKTOK LIKES</span>
     </div>
   </div>
 );
 
-const CtaButton = ({ className = "" }: { className?: string }) => (
-  <a 
+const CtaButton = ({ className = '' }: { className?: string }) => (
+  <a
     href="mailto:coachjoshofficial@playersclubllc.com?subject=Partnership%20Inquiry"
-    className={`inline-flex items-center justify-center border-2 border-[#1A1A1A] bg-[#D1495B] px-6 py-3 font-display text-lg font-bold uppercase tracking-widest text-white shadow-[4px_4px_0px_0px_#1A1A1A] transition-all hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_#1A1A1A] active:translate-y-[2px] active:shadow-none ${className}`}
+    className={`inline-flex items-center justify-center gap-2.5 rounded-full bg-[#c9a747] px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-[#010101] transition-colors hover:bg-[#efd689] ${className}`}
   >
-    <Mail className="mr-3 h-5 w-5" />
+    <Mail className="h-4 w-4" />
     Book a Collab Call
+    <ArrowUpRight className="h-4 w-4" />
   </a>
 );
 
 export default function UGCPage() {
   return (
-    <main className="relative min-h-screen bg-white font-sans text-[#1A1A1A] selection:bg-[#4A6FA5] selection:text-white pb-20">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
-      <PaperTexture />
+    <main
+      id="main-content"
+      style={{ fontFamily: "var(--font-barlow), 'Barlow', sans-serif" }}
+      className="relative min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-200 selection:bg-[#c9a747] selection:text-[#010101]"
+    >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+      />
       <Navigation />
 
       {/* Hero Section */}
-      <section className="relative px-6 pt-32 pb-24 md:px-12 flex flex-col items-center text-center z-10 mx-auto">
-        <div className="mb-4 inline-flex items-center gap-2 border-2 border-[#1A1A1A] bg-white px-4 py-1 font-display text-sm font-bold uppercase tracking-widest text-[#1A1A1A] shadow-[4px_4px_0px_0px_#1A1A1A]">
-          <Trophy size={16} className="text-[#D1495B]" /> Brands & Partnerships
+      <section className="relative overflow-hidden px-6 pt-32 pb-20 md:px-12 flex flex-col items-center text-center mx-auto max-w-5xl">
+        <div
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-[420px] w-[520px] rounded-full opacity-15 blur-[130px]"
+          style={{ background: 'radial-gradient(circle, #c9a747 0%, transparent 70%)' }}
+        />
+
+        <div className="relative z-10 flex flex-col items-center">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-4 py-1.5 text-xs font-semibold text-[var(--gold-text)]">
+            <Trophy size={14} /> Brands &amp; Partnerships
+          </div>
+
+          <h1
+            style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+            className="font-display text-6xl sm:text-7xl md:text-8xl font-normal uppercase leading-[0.88] tracking-wide text-[var(--text-primary)]"
+          >
+            Authentic Reach.
+            <br />
+            <span className="text-[#c9a747]">Hard-Hitting Results.</span>
+          </h1>
+          <div className="mt-4 h-1 w-16 rounded-full bg-[#c9a747]" />
+
+          <p className="mt-6 text-base sm:text-lg text-[var(--text-muted)] max-w-2xl leading-relaxed mb-9">
+            Partner with Coach Josh to put your brand in front of a highly engaged, action-taking combat sports and fitness audience.
+          </p>
+
+          <CtaButton />
         </div>
-        <h1 className="font-display text-[12vw] md:text-[8vw] uppercase leading-[0.85] tracking-tighter text-[#1A1A1A] drop-shadow-[0_4px_4px_rgba(0,0,0,0.1)] mb-6">
-          Authentic Reach. <br/>
-          <span className="text-[#4A6FA5]">Hard-Hitting Results.</span>
-        </h1>
-        <p className="font-body text-xl md:text-2xl font-bold text-[#1A1A1A] max-w-2xl leading-relaxed bg-white/80 backdrop-blur-sm p-2 border-l-4 border-[#D1495B] mx-auto mb-10 text-left">
-          Partner with Coach Josh to get your brand in front of a highly engaged, action-taking combat sports and fitness audience. 
-        </p>
-        <CtaButton />
       </section>
 
       {/* Stats Bar */}
       <StatsBar />
 
       {/* The Digital Footprint */}
-      <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto z-10 relative">
-        <div className="border-4 border-[#1A1A1A] bg-white shadow-[12px_12px_0px_0px_#1A1A1A] p-8 md:p-16">
-          <div className="text-center mb-16">
-            <h2 className="font-display text-5xl md:text-7xl uppercase text-[#1A1A1A]">
-              The Digital <span className="text-[#4A6FA5]">Footprint</span>
+      <section className="py-24 px-6 md:px-12 max-w-6xl mx-auto">
+        <div
+          style={{ boxShadow: 'var(--card-shadow)' }}
+          className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] p-8 md:p-14"
+        >
+          <div className="text-center mb-14">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-3.5 py-1 text-xs font-semibold text-[var(--gold-text)]">
+              Media Kit Overview
+            </div>
+            <h2
+              style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
+            >
+              The Digital <span className="text-[#c9a747]">Footprint</span>
             </h2>
           </div>
 
-          <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24 border-b-2 border-[#1A1A1A]/20 pb-16 mb-16">
-             <div className="text-center">
-               <div className="font-display text-6xl md:text-7xl text-[#D1495B]"><CountUpStat end={700} suffix="K+" /></div>
-               <div className="font-body text-sm font-bold uppercase tracking-widest text-[#1A1A1A]/60 mt-2">Combined Followers</div>
-             </div>
-             <div className="text-center md:border-l-2 md:border-[#1A1A1A]/20 md:pl-24">
-               <div className="font-display text-6xl md:text-7xl text-[#4A6FA5]"><CountUpStat end={150} suffix="M+" /></div>
-               <div className="font-body text-sm font-bold uppercase tracking-widest text-[#1A1A1A]/60 mt-2">Total Organic Views</div>
-             </div>
-             <div className="text-center md:border-l-2 md:border-[#1A1A1A]/20 md:pl-24">
-               <div className="font-display text-6xl md:text-7xl text-[#1A1A1A]"><CountUpStat end={4} suffix="M+" /></div>
-               <div className="font-body text-sm font-bold uppercase tracking-widest text-[#1A1A1A]/60 mt-2">Total Engagements</div>
-             </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-[var(--border-subtle)] pb-12 mb-12 text-center">
+            <div>
+              <div
+                style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                className="font-display text-6xl md:text-7xl font-normal tracking-wide text-[#c9a747]"
+              >
+                <CountUpStat end={700} suffix="K+" />
+              </div>
+              <div className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)] mt-1">
+                Combined Followers
+              </div>
+            </div>
+            <div className="md:border-l md:border-[var(--border-subtle)]">
+              <div
+                style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                className="font-display text-6xl md:text-7xl font-normal tracking-wide text-[var(--text-primary)]"
+              >
+                <CountUpStat end={150} suffix="M+" />
+              </div>
+              <div className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)] mt-1">
+                Total Organic Views
+              </div>
+            </div>
+            <div className="md:border-l md:border-[var(--border-subtle)]">
+              <div
+                style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                className="font-display text-6xl md:text-7xl font-normal tracking-wide text-[#c9a747]"
+              >
+                <CountUpStat end={4} suffix="M+" />
+              </div>
+              <div className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)] mt-1">
+                Total Engagements
+              </div>
+            </div>
           </div>
 
           {/* Platform Breakdown */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-             <div className="border-2 border-[#1A1A1A] p-8 text-center bg-white shadow-[4px_4px_0px_0px_#1A1A1A] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_#1A1A1A] transition-all">
-                <div className="mb-4 inline-flex items-center justify-center h-12 w-12 border-2 border-[#1A1A1A] bg-black text-white">
-                  <span className="font-display font-bold text-xl">TT</span>
-                </div>
-                <div className="font-display text-2xl uppercase mb-1 text-[#1A1A1A]">TikTok</div>
-                <div className="font-body text-lg font-bold text-[#1A1A1A]"><CountUpStat end={60.7} decimals={1} suffix="K Followers" /></div>
-                <div className="font-body text-xs font-bold uppercase tracking-widest text-[#1A1A1A]/50 mt-2">3.4M Likes · 5.6M Views</div>
-             </div>
-             
-             <div className="border-2 border-[#1A1A1A] p-8 text-center bg-white shadow-[4px_4px_0px_0px_#1A1A1A] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_#1A1A1A] transition-all">
-                <div className="mb-4 inline-flex items-center justify-center h-12 w-12 border-2 border-[#1A1A1A] bg-[#E1306C] text-white">
-                  <span className="font-display font-bold text-xl">IG</span>
-                </div>
-                <div className="font-display text-2xl uppercase mb-1 text-[#1A1A1A]">Instagram</div>
-                <div className="font-body text-lg font-bold text-[#1A1A1A]"><CountUpStat end={325} suffix="K Followers" /></div>
-                <div className="font-body text-xs font-bold uppercase tracking-widest text-[#1A1A1A]/50 mt-2">13.0M 90-Day Views</div>
-             </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-subtle)] p-6 text-center hover:border-[#c9a747]/50 transition-colors">
+              <div className="mb-3 inline-flex items-center justify-center h-11 w-11 rounded-xl border border-[var(--gold-badge-border)] bg-[var(--bg-card)] text-[var(--gold-text)]">
+                <span
+                  style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                  className="font-display text-xl tracking-wide"
+                >
+                  TT
+                </span>
+              </div>
+              <div
+                style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                className="font-display text-2xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
+              >
+                TikTok
+              </div>
+              <div className="text-base font-bold text-[var(--gold-text)] mt-1">
+                <CountUpStat end={60.7} decimals={1} suffix="K Followers" />
+              </div>
+              <div className="text-xs text-[var(--text-muted)] mt-1">
+                3.4M Likes · 5.6M Views
+              </div>
+            </div>
 
-             <div className="border-2 border-[#1A1A1A] p-8 text-center bg-white shadow-[4px_4px_0px_0px_#1A1A1A] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_#1A1A1A] transition-all">
-                <div className="mb-4 inline-flex items-center justify-center h-12 w-12 border-2 border-[#1A1A1A] bg-red-600 text-white">
-                  <span className="font-display font-bold text-xl">YT</span>
-                </div>
-                <div className="font-display text-2xl uppercase mb-1 text-[#1A1A1A]">YouTube</div>
-                <div className="font-body text-lg font-bold text-[#1A1A1A]"><CountUpStat end={50} suffix="K Subs" /></div>
-                <div className="font-body text-xs font-bold uppercase tracking-widest text-[#1A1A1A]/50 mt-2">5.0M 90-Day Views</div>
-             </div>
+            <div className="rounded-2xl border border-[#c9a747]/45 bg-[var(--bg-subtle)] p-6 text-center hover:border-[#c9a747] transition-colors">
+              <div className="mb-3 inline-flex items-center justify-center h-11 w-11 rounded-xl bg-[#c9a747] text-[#010101]">
+                <span
+                  style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                  className="font-display text-xl tracking-wide"
+                >
+                  IG
+                </span>
+              </div>
+              <div
+                style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                className="font-display text-2xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
+              >
+                Instagram
+              </div>
+              <div className="text-base font-bold text-[var(--gold-text)] mt-1">
+                <CountUpStat end={325} suffix="K Followers" />
+              </div>
+              <div className="text-xs text-[var(--text-muted)] mt-1">
+                13.0M 90-Day Views
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-subtle)] p-6 text-center hover:border-[#c9a747]/50 transition-colors">
+              <div className="mb-3 inline-flex items-center justify-center h-11 w-11 rounded-xl border border-[var(--gold-badge-border)] bg-[var(--bg-card)] text-[var(--gold-text)]">
+                <span
+                  style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                  className="font-display text-xl tracking-wide"
+                >
+                  YT
+                </span>
+              </div>
+              <div
+                style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                className="font-display text-2xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
+              >
+                YouTube
+              </div>
+              <div className="text-base font-bold text-[var(--gold-text)] mt-1">
+                <CountUpStat end={50} suffix="K Subs" />
+              </div>
+              <div className="text-xs text-[var(--text-muted)] mt-1">
+                5.0M 90-Day Views
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Audience Demographics */}
-      <section className="border-t-2 border-[#1A1A1A] bg-[#F2E8DC] px-6 py-24 md:px-12 relative z-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-16 text-center">
-            <h2 className="font-display text-5xl md:text-7xl uppercase text-[#1A1A1A]">
-              Audience <span className="text-[#D1495B]">Demographics</span>
+      <section className="border-y border-[var(--border-subtle)] bg-[var(--bg-section-alt)] px-6 py-24 md:px-12 transition-colors duration-200">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-14 text-center">
+            <h2
+              style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
+            >
+              Audience <span className="text-[#c9a747]">Demographics</span>
             </h2>
-            <p className="font-body text-lg font-bold text-[#4A6FA5] mt-4 uppercase tracking-widest">A highly targeted, purchasing-power demographic.</p>
+            <p className="text-sm sm:text-base text-[var(--text-muted)] mt-2">
+              A highly targeted, purchasing-power demographic.
+            </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Gender */}
-            <div className="border-4 border-[#1A1A1A] bg-white p-8 shadow-[8px_8px_0px_0px_#1A1A1A] hover:translate-y-[-4px] transition-transform">
-               <h3 className="font-display text-3xl uppercase tracking-wider mb-6 text-[#1A1A1A] border-b-2 border-[#1A1A1A]/20 pb-4">Gender</h3>
-               <div className="flex items-end gap-4 mb-2">
-                 <div className="font-display text-6xl text-[#4A6FA5]"><CountUpStat end={84} suffix="%" /></div>
-                 <div className="font-body text-xl font-bold uppercase tracking-widest text-[#1A1A1A] mb-2">Male</div>
-               </div>
-               <div className="w-full bg-[#1A1A1A]/10 h-4 mb-4">
-                 <div className="bg-[#4A6FA5] h-4" style={{ width: '84%' }}></div>
-               </div>
-               <div className="flex justify-between font-body text-xs font-bold text-[#1A1A1A]/60 uppercase tracking-widest">
-                 <span>Female: 14%</span>
-                 <span>Other: 2%</span>
-               </div>
+            <div
+              style={{ boxShadow: 'var(--card-shadow)' }}
+              className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] p-7"
+            >
+              <h3
+                style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                className="font-display text-3xl font-normal uppercase tracking-wide text-[var(--text-primary)] border-b border-[var(--border-subtle)] pb-3 mb-5"
+              >
+                Gender
+              </h3>
+              <div className="flex items-baseline gap-3 mb-3">
+                <div
+                  style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                  className="font-display text-6xl font-normal text-[#c9a747]"
+                >
+                  <CountUpStat end={84} suffix="%" />
+                </div>
+                <div className="text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
+                  Male
+                </div>
+              </div>
+              <div className="w-full rounded-full bg-[var(--bg-subtle)] h-2.5 overflow-hidden mb-4">
+                <div className="bg-[#c9a747] h-full rounded-full" style={{ width: '84%' }} />
+              </div>
+              <div className="flex justify-between text-xs font-medium text-[var(--text-muted)]">
+                <span>Female: 14%</span>
+                <span>Other: 2%</span>
+              </div>
             </div>
 
             {/* Age */}
-            <div className="border-4 border-[#1A1A1A] bg-white p-8 shadow-[8px_8px_0px_0px_#1A1A1A] hover:translate-y-[-4px] transition-transform">
-               <h3 className="font-display text-3xl uppercase tracking-wider mb-6 text-[#1A1A1A] border-b-2 border-[#1A1A1A]/20 pb-4">Age Range</h3>
-               <div className="flex items-end gap-4 mb-2">
-                 <div className="font-display text-6xl text-[#D1495B]"><CountUpStat end={73} suffix="%" /></div>
-                 <div className="font-body text-xl font-bold uppercase tracking-widest text-[#1A1A1A] mb-2">Ages 18-34</div>
-               </div>
-               <div className="space-y-3 mt-6">
-                 <div>
-                   <div className="flex justify-between font-body text-xs font-bold text-[#1A1A1A]/80 uppercase tracking-widest mb-1">
-                     <span>18-24</span>
-                     <span>37%</span>
-                   </div>
-                   <div className="w-full bg-[#1A1A1A]/10 h-2"><div className="bg-[#D1495B] h-2" style={{ width: '37%' }}></div></div>
-                 </div>
-                 <div>
-                   <div className="flex justify-between font-body text-xs font-bold text-[#1A1A1A]/80 uppercase tracking-widest mb-1">
-                     <span>25-34</span>
-                     <span>36%</span>
-                   </div>
-                   <div className="w-full bg-[#1A1A1A]/10 h-2"><div className="bg-[#D1495B] h-2 opacity-80" style={{ width: '36%' }}></div></div>
-                 </div>
-               </div>
+            <div
+              style={{ boxShadow: 'var(--card-shadow)' }}
+              className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] p-7"
+            >
+              <h3
+                style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                className="font-display text-3xl font-normal uppercase tracking-wide text-[var(--text-primary)] border-b border-[var(--border-subtle)] pb-3 mb-5"
+              >
+                Age Range
+              </h3>
+              <div className="flex items-baseline gap-3 mb-4">
+                <div
+                  style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                  className="font-display text-6xl font-normal text-[#c9a747]"
+                >
+                  <CountUpStat end={73} suffix="%" />
+                </div>
+                <div className="text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
+                  Ages 18-34
+                </div>
+              </div>
+              <div className="space-y-3">
+                <div>
+                  <div className="flex justify-between text-xs font-medium text-[var(--text-muted)] mb-1">
+                    <span>18-24</span>
+                    <span>37%</span>
+                  </div>
+                  <div className="w-full rounded-full bg-[var(--bg-subtle)] h-2 overflow-hidden">
+                    <div className="bg-[#c9a747] h-full rounded-full" style={{ width: '37%' }} />
+                  </div>
+                </div>
+                <div>
+                  <div className="flex justify-between text-xs font-medium text-[var(--text-muted)] mb-1">
+                    <span>25-34</span>
+                    <span>36%</span>
+                  </div>
+                  <div className="w-full rounded-full bg-[var(--bg-subtle)] h-2 overflow-hidden">
+                    <div className="bg-[#c9a747]/75 h-full rounded-full" style={{ width: '36%' }} />
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* Top Geographies */}
-            <div className="border-4 border-[#1A1A1A] bg-white p-8 shadow-[8px_8px_0px_0px_#1A1A1A] hover:translate-y-[-4px] transition-transform">
-               <h3 className="font-display text-3xl uppercase tracking-wider mb-6 text-[#1A1A1A] border-b-2 border-[#1A1A1A]/20 pb-4">Top Regions</h3>
-               <div className="flex items-end gap-4 mb-2">
-                 <div className="font-display text-6xl text-[#1A1A1A]"><CountUpStat end={46} suffix="%" /></div>
-                 <div className="font-body text-xl font-bold uppercase tracking-widest text-[#1A1A1A] mb-2">USA</div>
-               </div>
-               <ul className="space-y-4 mt-6">
-                 <li className="flex justify-between items-center font-body text-sm font-bold text-[#1A1A1A] uppercase tracking-widest">
-                   <div className="flex items-center gap-3"><span className="w-2 h-2 bg-[#1A1A1A]"></span> United Kingdom</div>
-                   <span>6%</span>
-                 </li>
-                 <li className="flex justify-between items-center font-body text-sm font-bold text-[#1A1A1A] uppercase tracking-widest">
-                   <div className="flex items-center gap-3"><span className="w-2 h-2 bg-[#1A1A1A] opacity-80"></span> Canada</div>
-                   <span>6%</span>
-                 </li>
-                 <li className="flex justify-between items-center font-body text-sm font-bold text-[#1A1A1A] uppercase tracking-widest">
-                   <div className="flex items-center gap-3"><span className="w-2 h-2 bg-[#1A1A1A] opacity-60"></span> Australia</div>
-                   <span>6%</span>
-                 </li>
-               </ul>
+            <div
+              style={{ boxShadow: 'var(--card-shadow)' }}
+              className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] p-7"
+            >
+              <h3
+                style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                className="font-display text-3xl font-normal uppercase tracking-wide text-[var(--text-primary)] border-b border-[var(--border-subtle)] pb-3 mb-5"
+              >
+                Top Regions
+              </h3>
+              <div className="flex items-baseline gap-3 mb-4">
+                <div
+                  style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                  className="font-display text-6xl font-normal text-[#c9a747]"
+                >
+                  <CountUpStat end={46} suffix="%" />
+                </div>
+                <div className="text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
+                  USA
+                </div>
+              </div>
+              <ul className="space-y-3 text-sm text-[var(--text-secondary)]">
+                <li className="flex justify-between items-center">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-2 h-2 rounded-full bg-[#c9a747]" />
+                    United Kingdom
+                  </div>
+                  <span className="font-semibold text-[var(--gold-text)]">6%</span>
+                </li>
+                <li className="flex justify-between items-center">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-2 h-2 rounded-full bg-[#c9a747]/75" />
+                    Canada
+                  </div>
+                  <span className="font-semibold text-[var(--gold-text)]">6%</span>
+                </li>
+                <li className="flex justify-between items-center">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-2 h-2 rounded-full bg-[#c9a747]/50" />
+                    Australia
+                  </div>
+                  <span className="font-semibold text-[var(--gold-text)]">6%</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
       {/* Why Brands Choose Josh */}
-      <section className="border-t-2 border-[#1A1A1A] bg-[#1A1A1A] text-white px-6 py-24 md:px-12 relative z-10">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-16 text-center">
-            <h2 className="font-display text-5xl md:text-7xl uppercase text-white">
-              Why Brands <span className="text-[#D1495B]">Win</span>
+      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-page)] px-6 py-24 md:px-12 transition-colors duration-200">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-14 text-center">
+            <h2
+              style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
+            >
+              Why Brands <span className="text-[#c9a747]">Win</span>
             </h2>
-            <p className="font-body text-lg font-bold text-[#4A6FA5] mt-4 uppercase tracking-widest">Beyond vanity metrics. Real influence.</p>
+            <p className="text-sm sm:text-base text-[var(--text-muted)] mt-2">
+              Beyond vanity metrics. Real influence.
+            </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
-                icon: <ShieldCheck className="h-6 w-6" />,
-                title: "High-Trust Authority",
-                desc: "6+ years of professional coaching experience gives unparalleled credibility to product recommendations and reviews."
+                icon: <ShieldCheck className="h-5 w-5" />,
+                title: 'High-Trust Authority',
+                desc: '6+ years of professional coaching experience gives strong credibility to product recommendations and reviews.',
               },
               {
-                icon: <Users className="h-6 w-6" />,
-                title: "Hyper-Engaged Audience",
-                desc: "A dedicated following of fighters, athletes, and fitness enthusiasts who take action and buy what works."
+                icon: <Users className="h-5 w-5" />,
+                title: 'Hyper-Engaged Audience',
+                desc: 'A dedicated following of fighters, athletes, and fitness enthusiasts who take action and buy what works.',
               },
               {
-                icon: <Video className="h-6 w-6" />,
-                title: "High-Quality Production",
-                desc: "Crisp audio, professional lighting, and dynamic editing tailored to the hooks that stop the scroll."
-              }
+                icon: <Video className="h-5 w-5" />,
+                title: 'High-Quality Production',
+                desc: 'Crisp audio, clean lighting, and dynamic editing tailored to hooks that stop the scroll.',
+              },
             ].map((item, i) => (
-              <div key={i} className="border-2 border-white/20 bg-white/5 p-8 hover:bg-white/10 transition-colors">
-                <div className="mb-6 inline-flex h-12 w-12 items-center justify-center border-2 border-white bg-[#D1495B] text-white">
+              <div
+                key={i}
+                style={{ boxShadow: 'var(--card-shadow)' }}
+                className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] p-7 hover:border-[#c9a747]/50 transition-colors"
+              >
+                <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--gold-badge-border)] bg-[var(--bg-subtle)] text-[var(--gold-text)]">
                   {item.icon}
                 </div>
-                <h3 className="font-display text-2xl uppercase tracking-wider mb-4 text-white">{item.title}</h3>
-                <p className="font-body text-sm font-bold opacity-80 leading-relaxed text-white/80">{item.desc}</p>
+                <h3
+                  style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                  className="font-display text-2xl font-normal uppercase tracking-wide mb-2.5 text-[var(--text-primary)]"
+                >
+                  {item.title}
+                </h3>
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -303,79 +480,100 @@ export default function UGCPage() {
       </section>
 
       {/* Case Study: CES Boxing */}
-      <section className="border-t-2 border-[#1A1A1A] bg-white px-6 py-24 md:px-12 relative z-10">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-section-alt)] px-6 py-24 md:px-12 transition-colors duration-200">
+        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           <div className="flex-1">
-            <div className="mb-4 inline-flex items-center gap-2 border-2 border-[#1A1A1A] bg-white px-4 py-1 font-display text-sm font-bold uppercase tracking-widest text-[#1A1A1A] shadow-[4px_4px_0px_0px_#1A1A1A]">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-3.5 py-1 text-xs font-semibold text-[var(--gold-text)]">
               Featured Case Study
             </div>
-            <h2 className="font-display text-5xl md:text-7xl uppercase text-[#1A1A1A] mb-8">
-              CES Boxing <span className="text-[#4A6FA5]">Campaign</span>
+            <h2
+              style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[var(--text-primary)] mb-6"
+            >
+              CES Boxing <span className="text-[#c9a747]">Campaign</span>
             </h2>
-            
-            <div className="relative border-l-8 border-[#D1495B] bg-white p-8 border-y-2 border-r-2 border-[#1A1A1A]/10 mb-8">
-              <p className="font-body text-lg font-bold text-[#1A1A1A]/80 leading-relaxed">
-                Partnered with CES Boxing as their official fight night content team across multiple live events (including their July 24th fight night). Driven by Coach Josh&apos;s brand authority, real-time ringside reels, and fight breakdowns, we generated 516K+ views in a single 4–5 hour event window, pushing total campaign reach over 944K+ views.
+
+            <div
+              style={{ boxShadow: 'var(--card-shadow)' }}
+              className="rounded-2xl border border-[var(--gold-badge-border)] border-l-4 border-l-[#c9a747] bg-[var(--bg-card)] p-6 mb-7"
+            >
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                Partnered with CES Boxing as their official fight night content team across multiple live events (including their July 24th fight night). Driven by Coach Josh&apos;s brand authority, real-time ringside reels, and fight breakdowns, we generated 516K+ views in a single 4-5 hour event window, pushing total campaign reach over 944K+ views.
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="border-2 border-[#1A1A1A] bg-white p-4 shadow-[4px_4px_0px_0px_#1A1A1A]">
-                <div className="font-display text-4xl text-[#1A1A1A]"><CountUpStat end={944} suffix="K+" /></div>
-                <div className="font-body text-[10px] font-bold uppercase tracking-widest text-[#1A1A1A]/60">Total Campaign Views</div>
-              </div>
-              <div className="border-2 border-[#1A1A1A] bg-white p-4 shadow-[4px_4px_0px_0px_#1A1A1A]">
-                <div className="font-display text-4xl text-[#1A1A1A]"><CountUpStat end={516} suffix="K+" /></div>
-                <div className="font-body text-[10px] font-bold uppercase tracking-widest text-[#1A1A1A]/60">Jul 24 Event (4-5 Hrs)</div>
-              </div>
-              <div className="border-2 border-[#1A1A1A] bg-white p-4 shadow-[4px_4px_0px_0px_#1A1A1A]">
-                <div className="font-display text-4xl text-[#1A1A1A]"><CountUpStat end={428} suffix="K+" /></div>
-                <div className="font-body text-[10px] font-bold uppercase tracking-widest text-[#1A1A1A]/60">Event 1 Organic Views</div>
-              </div>
-              <div className="border-2 border-[#1A1A1A] bg-white p-4 shadow-[4px_4px_0px_0px_#1A1A1A]">
-                <div className="font-display text-4xl text-[#1A1A1A]"><CountUpStat end={160} suffix="K+" /></div>
-                <div className="font-body text-[10px] font-bold uppercase tracking-widest text-[#1A1A1A]/60">Peak Reel Views</div>
-              </div>
+              {[
+                { end: 944, label: 'Total Campaign Views' },
+                { end: 516, label: 'Jul 24 Event (4-5 Hrs)' },
+                { end: 428, label: 'Event 1 Organic Views' },
+                { end: 160, label: 'Peak Reel Views' },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  style={{ boxShadow: 'var(--card-shadow)' }}
+                  className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] p-4"
+                >
+                  <div
+                    style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                    className="font-display text-4xl font-normal tracking-wide text-[#c9a747]"
+                  >
+                    <CountUpStat end={stat.end} suffix="K+" />
+                  </div>
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-          
+
           <div className="flex-1 w-full max-w-sm lg:max-w-md flex justify-center">
-             <div className="relative w-full aspect-[4/5] bg-white border-4 border-[#1A1A1A] shadow-[12px_12px_0px_0px_#1A1A1A] overflow-hidden transform md:rotate-2 hover:rotate-0 transition-transform duration-500">
-               <iframe 
-                  src="https://www.instagram.com/reel/DXSktwDj69_/embed"
-                  loading="lazy"
-                  className="w-full h-full border-0"
-                  scrolling="no"
-                  allowTransparency={true}
-                  allowFullScreen={true}
-               />
-               <div className="absolute -bottom-4 -right-4 bg-[#D1495B] text-white font-display text-xl uppercase px-6 py-3 border-2 border-[#1A1A1A] shadow-[4px_4px_0px_0px_#1A1A1A] z-10 pointer-events-none">
-                 160k+ Views
-               </div>
-             </div>
+            <div className="relative w-full aspect-[4/5] rounded-2xl border border-[#c9a747]/45 bg-[var(--bg-card)] overflow-hidden shadow-2xl">
+              <iframe
+                src="https://www.instagram.com/reel/DXSktwDj69_/embed"
+                loading="lazy"
+                className="w-full h-full border-0"
+                scrolling="no"
+                allowTransparency={true}
+                allowFullScreen={true}
+              />
+              <div className="absolute bottom-3 right-3 rounded-full bg-[#c9a747] text-[#010101] text-xs font-bold uppercase tracking-wide px-3.5 py-1.5 z-10 pointer-events-none shadow-lg">
+                160K+ Views
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Portfolio Embeds */}
-      <section className="border-t-2 border-[#1A1A1A] bg-[#4A6FA5] px-6 py-24 md:px-12 relative z-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-16 text-center">
-            <h2 className="font-display text-5xl md:text-7xl uppercase text-white drop-shadow-[4px_4px_0px_rgba(26,26,26,1)]">
-              Recent High-Performers
+      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-page)] px-6 py-24 md:px-12 transition-colors duration-200">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-14 text-center">
+            <h2
+              style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
+            >
+              Recent <span className="text-[#c9a747]">High-Performers</span>
             </h2>
-            <p className="font-body text-lg font-bold text-white/80 mt-4 uppercase tracking-widest">Examples of hooks, editing, and pacing.</p>
+            <p className="text-sm sm:text-base text-[var(--text-muted)] mt-2">
+              Examples of hooks, editing, and pacing.
+            </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { id: 'DP-nRgKjdFb', badge: '1M+ Views' },
               { id: 'DTWXvZajTAu', badge: '1M+ Views' },
               { id: 'DSSpgJgDp38', badge: '1M+ Views' },
-              { id: 'DVwW5wLDtca', badge: 'Product Review' }
-            ].map((video, i) => (
-              <div key={video.id} className="aspect-[4/5] bg-white border-4 border-[#1A1A1A] shadow-[8px_8px_0px_0px_#1A1A1A] relative flex flex-col items-center justify-center group overflow-hidden hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_#1A1A1A] transition-all duration-300">
-                <iframe 
+              { id: 'DVwW5wLDtca', badge: 'Product Review' },
+            ].map((video) => (
+              <div
+                key={video.id}
+                style={{ boxShadow: 'var(--card-shadow)' }}
+                className="aspect-[4/5] rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] relative flex flex-col items-center justify-center group overflow-hidden hover:border-[#c9a747]/60 transition-all duration-200"
+              >
+                <iframe
                   src={`https://www.instagram.com/reel/${video.id}/embed`}
                   loading="lazy"
                   className="absolute inset-0 w-full h-full border-0"
@@ -383,7 +581,7 @@ export default function UGCPage() {
                   allowTransparency={true}
                   allowFullScreen={true}
                 />
-                <div className="absolute top-2 right-2 bg-[#D1495B] text-white font-display text-sm uppercase px-3 py-1 border-2 border-[#1A1A1A] pointer-events-none z-10">
+                <div className="absolute top-3 right-3 rounded-full bg-[#c9a747] text-[#010101] text-[11px] font-bold uppercase tracking-wide px-3 py-1 pointer-events-none z-10 shadow">
                   {video.badge}
                 </div>
               </div>
@@ -393,36 +591,53 @@ export default function UGCPage() {
       </section>
 
       {/* Collaboration Process */}
-      <section className="border-t-2 border-[#1A1A1A] bg-white px-6 py-24 md:px-12 relative z-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-16 text-center">
-            <h2 className="font-display text-5xl md:text-7xl uppercase text-[#1A1A1A]">
-              How We <span className="text-[#D1495B]">Work</span>
+      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-section-alt)] px-6 py-24 md:px-12 transition-colors duration-200">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-14 text-center">
+            <h2
+              style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
+            >
+              How We <span className="text-[#c9a747]">Work</span>
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-6">
             {[
               {
-                step: "01",
-                title: "Strategy & Concept",
-                desc: "We align on your campaign goals, target audience, hooks, and USPs. I provide a brief or adapt yours to fit my audience perfectly."
+                step: '01',
+                title: 'Strategy & Concept',
+                desc: 'We align on your campaign goals, target audience, hooks, and USPs. I provide a brief or adapt yours to fit my audience.',
               },
               {
-                step: "02",
-                title: "Production & Review",
-                desc: "I script, shoot, and edit high-quality assets. You review the first draft, and we make one round of included revisions if needed."
+                step: '02',
+                title: 'Production & Review',
+                desc: 'I script, shoot, and edit high-quality assets. You review the first draft, and we make one round of included revisions if needed.',
               },
               {
-                step: "03",
-                title: "Launch & Scale",
-                desc: "Final deliverables are sent over optimized for native platform performance. If whitelisting is included, access is granted to scale."
-              }
-            ].map((process, i) => (
-              <div key={i} className="border-4 border-[#1A1A1A] bg-white p-8 shadow-[8px_8px_0px_0px_#1A1A1A] hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_#1A1A1A] transition-all">
-                <div className="font-display text-6xl text-[#1A1A1A]/10 mb-4">{process.step}</div>
-                <h3 className="font-display text-3xl uppercase text-[#1A1A1A] mb-4">{process.title}</h3>
-                <p className="font-body text-base text-[#1A1A1A]/80 leading-relaxed">{process.desc}</p>
+                step: '03',
+                title: 'Launch & Scale',
+                desc: 'Final deliverables are sent optimized for native platform performance. If whitelisting is included, access is granted to scale.',
+              },
+            ].map((process) => (
+              <div
+                key={process.step}
+                style={{ boxShadow: 'var(--card-shadow)' }}
+                className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] p-7 hover:border-[#c9a747]/50 transition-colors"
+              >
+                <div
+                  style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                  className="font-display text-5xl font-normal text-[#c9a747]/40 mb-3"
+                >
+                  {process.step}
+                </div>
+                <h3
+                  style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                  className="font-display text-3xl font-normal uppercase tracking-wide text-[var(--text-primary)] mb-3"
+                >
+                  {process.title}
+                </h3>
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">{process.desc}</p>
               </div>
             ))}
           </div>
@@ -430,35 +645,39 @@ export default function UGCPage() {
       </section>
 
       {/* FAQs */}
-      <section className="border-t-2 border-[#1A1A1A] bg-white px-6 py-24 md:px-12 relative z-10">
-        <div className="mx-auto max-w-4xl">
-          <div className="mb-16 text-center">
-            <div className="inline-block bg-[#1A1A1A] px-4 py-1 mb-4 transform -rotate-1">
-              <span className="font-display text-white text-lg tracking-widest uppercase">Answers</span>
+      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-page)] px-6 py-24 md:px-12 transition-colors duration-200">
+        <div className="mx-auto max-w-3xl">
+          <div className="mb-12 text-center">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-4 py-1 text-xs font-semibold text-[var(--gold-text)]">
+              Answers
             </div>
-            <h2 className="font-display text-5xl md:text-7xl uppercase leading-[0.85] text-[#1A1A1A] drop-shadow-[4px_4px_0px_rgba(0,0,0,0.05)]">
-              Partnership<br />FAQs
+            <h2
+              style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
+            >
+              Partnership <span className="text-[#c9a747]">FAQs</span>
             </h2>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {[
               {
-                question: "Do packages include usage rights?",
-                answer: "Yes, standard packages include 30-day organic usage. Paid media usage is negotiable based on the scope of the campaign."
+                question: 'Do packages include usage rights?',
+                answer:
+                  'Yes, standard packages include 30-day organic usage. Paid media usage is negotiable based on the scope of the campaign.',
               },
               {
-                question: "What is the standard turnaround time?",
-                answer: "Typically 5-7 business days from product receipt and brief approval."
+                question: 'What is the standard turnaround time?',
+                answer: 'Typically 5-7 business days from product receipt and brief approval.',
               },
               {
-                question: "Do you offer revisions?",
-                answer: "One round of minor editing revisions is included in all standard packages."
+                question: 'Do you offer revisions?',
+                answer: 'One round of minor editing revisions is included in all standard packages.',
               },
               {
-                question: "Can we run whitelisted ads?",
-                answer: "Yes, whitelisting access (Spark Ads, Partnership Ads) is available as an add-on."
-              }
+                question: 'Can we run whitelisted ads?',
+                answer: 'Yes, whitelisting access (Spark Ads, Partnership Ads) is available as an add-on.',
+              },
             ].map((faq, i) => (
               <FAQItem key={i} question={faq.question} answer={faq.answer} />
             ))}
@@ -467,19 +686,31 @@ export default function UGCPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="border-t-2 border-[#1A1A1A] bg-[#1A1A1A] text-white px-6 py-32 text-center relative z-10">
-        <h2 className="font-display text-6xl md:text-8xl uppercase text-white mb-12 drop-shadow-[4px_4px_0px_rgba(74,111,165,1)]">
-          Ready to Build?
-        </h2>
-        <CtaButton className="bg-[#4A6FA5]" />
-        <p className="font-body text-sm font-bold text-white/50 mt-8 uppercase tracking-widest">
-          Or email directly at <a href="mailto:coachjoshofficial@playersclubllc.com" className="text-white hover:text-[#D1495B] underline">coachjoshofficial@playersclubllc.com</a>
-        </p>
-        <p className="font-body text-xs font-bold text-white/30 mt-16">
-          *All paid partnerships adhere to FTC disclosure guidelines.
-        </p>
+      <section className="bg-[var(--bg-section-alt)] px-6 py-24 text-center transition-colors duration-200">
+        <div className="max-w-3xl mx-auto">
+          <h2
+            style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+            className="font-display text-5xl sm:text-6xl md:text-7xl font-normal uppercase tracking-wide text-[var(--text-primary)] mb-8"
+          >
+            Ready to <span className="text-[#c9a747]">Build?</span>
+          </h2>
+          <CtaButton />
+          <p className="text-sm text-[var(--text-muted)] mt-6">
+            Or email directly at{' '}
+            <a
+              href="mailto:coachjoshofficial@playersclubllc.com"
+              className="text-[var(--gold-text)] hover:text-[#c9a747] underline"
+            >
+              coachjoshofficial@playersclubllc.com
+            </a>
+          </p>
+          <p className="text-xs text-[var(--text-muted)]/60 mt-10">
+            *All paid partnerships adhere to FTC disclosure guidelines.
+          </p>
+        </div>
       </section>
 
+      <Footer />
     </main>
   );
 }

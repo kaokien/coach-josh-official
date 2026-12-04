@@ -1,10 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 export default function BlueprintCheckoutPage() {
-  const router = useRouter();
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -30,30 +29,39 @@ export default function BlueprintCheckoutPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#0F172A] flex flex-col items-center justify-center gap-6 px-6 text-center">
-        <p className="font-display text-2xl uppercase text-white">Something went wrong.</p>
-        <p className="font-body text-white/60">We couldn&apos;t start your checkout. Please try again.</p>
-        <a
+      <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] flex flex-col items-center justify-center gap-5 px-6 text-center">
+        <p
+          style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+          className="font-display text-4xl font-normal uppercase tracking-wide"
+        >
+          Something Went Wrong
+        </p>
+        <p className="text-sm text-[var(--text-muted)]">
+          We couldn&apos;t start your checkout. Please try again.
+        </p>
+        <Link
           href="/#programs"
-          className="border-2 border-white px-6 py-3 font-display text-sm uppercase tracking-widest text-white hover:bg-white hover:text-[#0F172A] transition-colors"
+          className="rounded-full bg-[#c9a747] px-7 py-3 text-xs font-bold uppercase tracking-wide text-[#010101] hover:bg-[#efd689] transition-colors"
         >
           Go Back
-        </a>
+        </Link>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#0F172A] flex flex-col items-center justify-center gap-6 px-6 text-center">
-      {/* Animated pulsing logo mark */}
+    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] flex flex-col items-center justify-center gap-5 px-6 text-center">
       <div className="relative flex items-center justify-center">
-        <span className="absolute inline-flex h-16 w-16 rounded-full bg-[#2563EB] opacity-30 animate-ping" />
-        <span className="relative inline-flex h-10 w-10 rounded-full bg-[#2563EB]" />
+        <span className="absolute inline-flex h-16 w-16 rounded-full bg-[#c9a747] opacity-30 animate-ping" />
+        <span className="relative inline-flex h-10 w-10 rounded-full bg-[#c9a747]" />
       </div>
-      <p className="font-display text-2xl uppercase tracking-widest text-white">
+      <p
+        style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+        className="font-display text-3xl font-normal uppercase tracking-wide"
+      >
         Preparing Your Checkout...
       </p>
-      <p className="font-body text-white/50 text-sm max-w-xs">
+      <p className="text-sm text-[var(--text-muted)] max-w-xs">
         You&apos;ll be redirected to secure payment in a moment.
       </p>
     </div>

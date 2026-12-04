@@ -1,28 +1,33 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { Mail, MessageCircle, ChevronLeft } from 'lucide-react';
+import { Mail, MessageCircle, ChevronLeft, ArrowUpRight } from 'lucide-react';
+import Navigation from '@/components/layout/navigation';
+import Footer from '@/components/layout/footer';
 
 export const metadata: Metadata = {
   title: 'Contact | Coach Josh Official',
-  description: 'Get in touch with Coach Josh for questions about training programs, the Striking Blueprint, VIP membership, or general inquiries. Email or Discord support.',
+  description:
+    'Get in touch with Coach Josh for questions about training programs, courses, 1-on-1 coaching, or general inquiries. Email or Discord support.',
   openGraph: {
     title: 'Contact Coach Josh',
-    description: 'Questions about training programs, the Blueprint, or coaching? Reach out via email or Discord.',
+    description:
+      'Questions about training programs, courses, or coaching? Reach out via email or Discord.',
     images: ['/og-image.jpg'],
   },
 };
 
 export default function ContactPage() {
   const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Coach Josh",
-    "url": "https://www.coachjoshofficial.com/contact",
-    "description": "Get in touch with Coach Josh for questions about training programs, the Striking Blueprint, or general inquiries.",
-    "mainEntity": {
-      "@type": "Person",
-      "@id": "https://www.coachjoshofficial.com/#coach"
-    }
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Contact Coach Josh',
+    url: 'https://www.coachjoshofficial.com/contact',
+    description:
+      'Get in touch with Coach Josh for questions about training programs, the Striking Blueprint, or general inquiries.',
+    mainEntity: {
+      '@type': 'Person',
+      '@id': 'https://www.coachjoshofficial.com/#coach',
+    },
   };
 
   return (
@@ -31,96 +36,155 @@ export default function ContactPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-    <div className="min-h-screen bg-[#FFFFFF]">
-      {/* Header */}
-      <div className="bg-[#0F172A] border-b-4 border-[#2563EB]">
-        <div className="max-w-4xl mx-auto px-6 py-8">
-          <Link href="/" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors font-body text-sm uppercase tracking-wider mb-4">
-            <ChevronLeft size={16} />
-            Back to Home
-          </Link>
-          <h1 className="font-display text-4xl md:text-5xl uppercase text-white">Contact Us</h1>
-          <p className="font-body text-white/60 mt-2">Got questions? We&apos;ve got answers.</p>
-        </div>
-      </div>
+      <main
+        id="main-content"
+        style={{ fontFamily: "var(--font-barlow), 'Barlow', sans-serif" }}
+        className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-200 selection:bg-[#c9a747] selection:text-[#010101]"
+      >
+        <Navigation />
 
-      {/* Content */}
-      <main className="max-w-4xl mx-auto px-6 py-12">
-        <div className="grid md:grid-cols-2 gap-8">
-          {/* Contact Options */}
-          <div className="space-y-6">
-            <div className="bg-white border-2 border-[#0F172A] p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-3 bg-[#2563EB] text-white">
-                  <Mail size={24} />
-                </div>
-                <h2 className="font-display text-xl uppercase">Email Support</h2>
-              </div>
-              <p className="font-body text-[#0F172A]/70 mb-4">
-                For billing questions, technical issues, or general inquiries.
-              </p>
-              <a
-                href="mailto:coachjoshofficial@playersclubllc.com"
-                className="inline-block font-display uppercase text-[#2563EB] hover:underline"
-              >
-                coachjoshofficial@playersclubllc.com
-              </a>
-            </div>
-
-            <div className="bg-white border-2 border-[#0F172A] p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-3 bg-[#7FB069] text-white">
-                  <MessageCircle size={24} />
-                </div>
-                <h2 className="font-display text-xl uppercase">Discord Community</h2>
-              </div>
-              <p className="font-body text-[#0F172A]/70 mb-4">
-                Join our VIP Discord for real-time help from Coach Josh and the community.
-              </p>
-              <a
-                href="https://discord.gg/8GD7v2TrWN"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block px-6 py-3 bg-[#0F172A] text-white font-display uppercase text-sm hover:bg-[#2A2A2A] transition-colors border-2 border-[#0F172A] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]"
-              >
-                Join Discord
-              </a>
-            </div>
+        {/* Header */}
+        <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-section-alt)] pt-28 pb-12 px-6">
+          <div className="max-w-4xl mx-auto">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--gold-text)] transition-colors mb-5"
+            >
+              <ChevronLeft size={15} />
+              Back to Home
+            </Link>
+            <h1
+              style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+              className="font-display text-5xl md:text-6xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
+            >
+              Contact <span className="text-[#c9a747]">Us</span>
+            </h1>
+            <div className="mt-2 h-1 w-14 rounded-full bg-[#c9a747]" />
+            <p className="text-sm sm:text-base text-[var(--text-muted)] mt-3">
+              Got questions? We&apos;ve got answers.
+            </p>
           </div>
+        </section>
 
-          {/* FAQ */}
-          <div className="bg-white border-2 border-[#0F172A] p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-            <h2 className="font-display text-xl uppercase mb-6 border-b-2 border-[#0F172A] pb-4">Common Questions</h2>
+        {/* Content */}
+        <section className="max-w-4xl mx-auto px-6 py-14">
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* Contact Options */}
             <div className="space-y-6">
-              <div>
-                <h3 className="font-display uppercase text-sm">How do I cancel my subscription?</h3>
-                <p className="font-body text-sm text-[#0F172A]/70 mt-1">
-                  You can cancel anytime from your account settings. Email us if you need help.
+              <div
+                style={{ boxShadow: 'var(--card-shadow)' }}
+                className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] p-6 hover:border-[#c9a747]/50 transition-colors"
+              >
+                <div className="flex items-center gap-3.5 mb-4">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--gold-badge-border)] bg-[var(--bg-subtle)] text-[var(--gold-text)]">
+                    <Mail size={20} />
+                  </div>
+                  <h2
+                    style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                    className="font-display text-2xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
+                  >
+                    Email Support
+                  </h2>
+                </div>
+                <p className="text-sm text-[var(--text-muted)] mb-4 leading-relaxed">
+                  For billing questions, technical issues, partnerships, or general inquiries.
                 </p>
+                <a
+                  href="mailto:coachjoshofficial@playersclubllc.com"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--gold-text)] hover:text-[#c9a747] break-all transition-colors"
+                >
+                  coachjoshofficial@playersclubllc.com <ArrowUpRight size={14} className="shrink-0" />
+                </a>
               </div>
-              <div>
-                <h3 className="font-display uppercase text-sm">Can I get a refund?</h3>
-                <p className="font-body text-sm text-[#0F172A]/70 mt-1">
-                  Yes! See our <Link href="/refunds" className="text-[#2563EB] hover:underline">Refund Policy</Link> for details.
+
+              <div
+                style={{ boxShadow: 'var(--card-shadow)' }}
+                className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] p-6 hover:border-[#c9a747]/50 transition-colors"
+              >
+                <div className="flex items-center gap-3.5 mb-4">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#c9a747] text-[#010101]">
+                    <MessageCircle size={20} />
+                  </div>
+                  <h2
+                    style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                    className="font-display text-2xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
+                  >
+                    Discord Community
+                  </h2>
+                </div>
+                <p className="text-sm text-[var(--text-muted)] mb-5 leading-relaxed">
+                  Join our training Discord for real-time help from Coach Josh and the community.
                 </p>
+                <a
+                  href="https://discord.gg/Vhygw7DpVM"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#c9a747] px-6 py-2.5 text-xs font-bold uppercase tracking-wide text-[#010101] hover:bg-[#efd689] transition-colors"
+                >
+                  Join Discord <ArrowUpRight size={14} />
+                </a>
               </div>
-              <div>
-                <h3 className="font-display uppercase text-sm">How do I access the Blueprint?</h3>
-                <p className="font-body text-sm text-[#0F172A]/70 mt-1">
-                  After purchasing, log in and visit <Link href="/blueprint" className="text-[#2563EB] hover:underline">My Training</Link>.
-                </p>
-              </div>
-              <div>
-                <h3 className="font-display uppercase text-sm">Response time?</h3>
-                <p className="font-body text-sm text-[#0F172A]/70 mt-1">
-                  We typically respond within 24-48 hours. Discord is faster for quick questions.
-                </p>
+            </div>
+
+            {/* FAQ */}
+            <div
+              style={{ boxShadow: 'var(--card-shadow)' }}
+              className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] p-6"
+            >
+              <h2
+                style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                className="font-display text-2xl font-normal uppercase tracking-wide text-[var(--text-primary)] mb-5 border-b border-[var(--border-subtle)] pb-3"
+              >
+                Common Questions
+              </h2>
+              <div className="space-y-5">
+                <div>
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                    How do I cancel my subscription?
+                  </h3>
+                  <p className="text-sm text-[var(--text-muted)] mt-1 leading-relaxed">
+                    You can cancel anytime from your account settings. Email us if you need help.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                    Can I get a refund?
+                  </h3>
+                  <p className="text-sm text-[var(--text-muted)] mt-1 leading-relaxed">
+                    Yes! See our{' '}
+                    <Link href="/refunds" className="text-[var(--gold-text)] hover:text-[#c9a747] underline">
+                      Refund Policy
+                    </Link>{' '}
+                    for details.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                    How do I access the Blueprint?
+                  </h3>
+                  <p className="text-sm text-[var(--text-muted)] mt-1 leading-relaxed">
+                    After purchasing, log in and visit{' '}
+                    <Link href="/blueprint" className="text-[var(--gold-text)] hover:text-[#c9a747] underline">
+                      My Training
+                    </Link>
+                    .
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                    Response time?
+                  </h3>
+                  <p className="text-sm text-[var(--text-muted)] mt-1 leading-relaxed">
+                    We typically respond within 24-48 hours. Discord is faster for quick questions.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
+
+        <Footer />
       </main>
-    </div>
     </>
   );
 }

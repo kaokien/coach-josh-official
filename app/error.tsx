@@ -12,47 +12,52 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    // Log the error to an error reporting service
     console.error('Application error:', error);
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] flex items-center justify-center px-4">
       <div className="max-w-md w-full text-center">
-        <div className="bg-white border-2 border-[#0F172A] p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-          <div className="w-16 h-16 mx-auto mb-6 bg-[#DC2626] text-white flex items-center justify-center border-2 border-[#0F172A]">
-            <AlertTriangle size={32} />
+        <div
+          style={{ boxShadow: 'var(--card-shadow)' }}
+          className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] p-8"
+        >
+          <div className="w-14 h-14 mx-auto mb-6 rounded-2xl border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] text-[var(--gold-text)] flex items-center justify-center">
+            <AlertTriangle size={28} />
           </div>
 
-          <h1 className="font-display text-3xl uppercase text-[#0F172A] mb-4">
+          <h1
+            style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+            className="font-display text-4xl font-normal uppercase tracking-wide text-[var(--text-primary)] mb-3"
+          >
             Something Went Wrong
           </h1>
 
-          <p className="font-body text-[#0F172A]/60 mb-8">
+          <p className="text-sm text-[var(--text-muted)] mb-8">
             We hit an unexpected error. Don&apos;t worry, your progress is saved.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col sm:flex-row gap-3">
             <button
               onClick={reset}
-              className="flex-1 flex items-center justify-center gap-2 bg-[#0F172A] text-white font-display uppercase py-3 px-6 border-2 border-[#0F172A] hover:bg-[#2563EB] transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#c9a747] text-[#010101] text-xs font-bold uppercase tracking-wide py-3 px-6 hover:bg-[#efd689] transition-colors"
             >
-              <RotateCcw size={18} />
+              <RotateCcw size={15} />
               Try Again
             </button>
 
             <Link
               href="/"
-              className="flex-1 flex items-center justify-center gap-2 bg-white text-[#0F172A] font-display uppercase py-3 px-6 border-2 border-[#0F172A] hover:bg-[#FFFFFF] transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-card)] bg-[var(--bg-subtle)] text-[var(--text-primary)] text-xs font-bold uppercase tracking-wide py-3 px-6 hover:border-[#c9a747] transition-colors"
             >
-              <Home size={18} />
+              <Home size={15} />
               Go Home
             </Link>
           </div>
         </div>
 
         {error.digest && (
-          <p className="mt-4 font-mono text-xs text-[#0F172A]/30">
+          <p className="mt-4 font-mono text-xs text-[var(--text-muted)]/60">
             Error ID: {error.digest}
           </p>
         )}
