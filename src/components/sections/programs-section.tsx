@@ -457,7 +457,7 @@ const ProgramsSection = () => {
                         : 'border border-[#c9a747]/50 bg-[var(--bg-subtle)] text-[var(--gold-text)] hover:bg-[#c9a747] hover:text-[#010101]'
                     }`}
                   >
-                    Apply now <ArrowUpRight size={15} />
+                    Buy now <ArrowUpRight size={15} />
                   </a>
                 </div>
               </div>
