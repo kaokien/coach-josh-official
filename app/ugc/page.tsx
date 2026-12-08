@@ -18,6 +18,7 @@ import FAQItem from './faq-item';
 import CountUpStat from './count-up-stat';
 import { MediaKitHeroActions, CopyEmailButton } from './media-kit-actions';
 import SponsorFormatsAndInquiry from './sponsor-inquiry';
+import PrintableMediaKit from './printable-media-kit';
 
 export const metadata: Metadata = {
   title: 'Partner with Coach Josh | Media Kit, UGC & Sponsorships',
@@ -176,6 +177,12 @@ export default function UGCPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
+
+      {/* Dedicated Executive 2-Page PDF Media Kit (Print Only) */}
+      <PrintableMediaKit />
+
+      {/* Interactive Web Media Kit (Hidden when saving PDF) */}
+      <div className="print:hidden">
       <Navigation />
 
       {/* ═══════════ EXECUTIVE MEDIA KIT HERO ═══════════ */}
@@ -429,7 +436,7 @@ export default function UGCPage() {
                 Instagram
               </div>
               <div className="text-base font-bold text-[var(--gold-text)] mt-1">
-                <CountUpStat end={325} suffix="K Followers" />
+                <CountUpStat end={637} suffix="K Followers" />
               </div>
               <div className="text-xs text-[var(--text-muted)] mt-1">
                 13.0M 90-Day Views
@@ -943,6 +950,7 @@ export default function UGCPage() {
       </section>
 
       <Footer />
+      </div>
     </main>
   );
 }

@@ -12,10 +12,10 @@ interface CountUpStatProps {
 
 export default function CountUpStat({
   end,
-  suffix = "",
-  prefix = "",
+  suffix = '',
+  prefix = '',
   duration = 1.2,
-  decimals = 0
+  decimals = 0,
 }: CountUpStatProps) {
   const [value, setValue] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
@@ -24,6 +24,12 @@ export default function CountUpStat({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    const handleBeforePrint = () => {
+      animatedRef.current = true;
+      setValue(end);
+    };
+    window.addEventListener('beforeprint', handleBeforePrint);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -36,9 +42,8 @@ export default function CountUpStat({
             if (!startTime) startTime = timestamp;
             const elapsed = timestamp - startTime;
             const progress = Math.min(elapsed / (duration * 1000), 1);
-            // Ease-out quad curve for snappy, smooth decelerating animation
             const easeOut = 1 - (1 - progress) * (1 - progress);
-            
+
             setValue(easeOut * end);
 
             if (progress < 1) {
@@ -55,10 +60,19 @@ export default function CountUpStat({
 
     observer.observe(el);
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('beforeprint', handleBeforePrint);
+    };
   }, [end, duration]);
 
-  const formatted = `${prefix}${value.toFixed(decimals)}${suffix}`;
+  const animatedText = `${prefix}${value.toFixed(decimals)}${suffix}`;
+  const staticFinalText = `${prefix}${end.toFixed(decimals)}${suffix}`;
 
-  return <span ref={ref}>{formatted}</span>;
+  return (
+    <span ref={ref}>
+      <span className="print:hidden">{animatedText}</span>
+      <span className="hidden print:inline">{staticFinalText}</span>
+    </span>
+  );
 }

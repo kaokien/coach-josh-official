@@ -428,9 +428,49 @@ select:focus {
 }
 
 /* ============================================
-   PRINT STYLES - BOXING BLUEPRINT PDF EXPORT
+   PRINT STYLES - BLUEPRINT & MEDIA KIT PDF EXPORT
    ============================================ */
+@page media-kit {
+  size: letter;
+  margin: 0.45in;
+}
+
+@page media-kit:first {
+  size: letter;
+  margin: 0.45in;
+}
+
 @media print {
+
+  /* Force crisp light-ink theme variables even if user printed from Dark Mode */
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"] {
+    --bg-page: #FFFFFF !important;
+    --bg-section-alt: #FFFFFF !important;
+    --bg-card: #FFFFFF !important;
+    --bg-card-hover: #FFFFFF !important;
+    --bg-subtle: #F8FAFC !important;
+    --text-primary: #0F172A !important;
+    --text-secondary: #1E293B !important;
+    --text-muted: #475569 !important;
+    --border-card: #CBD5E1 !important;
+    --border-subtle: #E2E8F0 !important;
+    --gold-text: #8a6d1b !important;
+    --gold-badge-bg: rgba(201, 167, 71, 0.14) !important;
+    --gold-badge-border: rgba(201, 167, 71, 0.45) !important;
+    --card-shadow: none !important;
+  }
+
+  /* Dedicated 2-page sponsor media kit print layout */
+  .media-kit-print {
+    page: media-kit;
+    display: block !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
 
   /* Hide non-printable elements */
   .no-print,
@@ -453,6 +493,8 @@ select:focus {
     transform: none !important;
     animation: none !important;
     transition: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   /* Reset body styles for print */
@@ -576,11 +618,11 @@ select:focus {
     text-decoration-color: #93C5FD !important;
   }
 
-  /* Video/social links: highlighted card treatment */
-  a[href*="instagram"],
-  a[href*="youtube"],
-  a[href*="youtu.be"],
-  a[href*="tiktok"] {
+  /* Video/social links (Blueprint Ebook only): highlighted card treatment */
+  .blueprint-container a[href*="instagram"],
+  .blueprint-container a[href*="youtube"],
+  .blueprint-container a[href*="youtu.be"],
+  .blueprint-container a[href*="tiktok"] {
     display: block !important;
     color: #2563EB !important;
     text-decoration: none !important;
@@ -593,11 +635,11 @@ select:focus {
     page-break-inside: avoid !important;
   }
 
-  /* Show short URL after video links */
-  a[href*="instagram"]::after,
-  a[href*="youtube"]::after,
-  a[href*="youtu.be"]::after,
-  a[href*="tiktok"]::after {
+  /* Show short URL after video links (Blueprint Ebook only) */
+  .blueprint-container a[href*="instagram"]::after,
+  .blueprint-container a[href*="youtube"]::after,
+  .blueprint-container a[href*="youtu.be"]::after,
+  .blueprint-container a[href*="tiktok"]::after {
     content: " → " attr(href);
     display: block;
     font-size: 7pt;
