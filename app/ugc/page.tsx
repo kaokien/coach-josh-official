@@ -252,12 +252,12 @@ export default function UGCPage() {
           <div className="relative w-full lg:w-[370px] xl:w-[400px] shrink-0 order-first lg:order-last">
             <div className="relative overflow-hidden rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] h-[320px] sm:h-[380px] lg:h-auto lg:[aspect-ratio:3/4] shadow-[0_20px_50px_rgba(0,0,0,0.28)]">
               <Image
-                src="/coach-josh-hero.webp"
+                src="/coach-josh-brands.jpg"
                 alt="Coach Josh, Boxing Coach & Content Creator"
                 fill
                 sizes="(max-width: 1024px) 100vw, 400px"
                 quality={90}
-                className="object-cover object-[50%_42%]"
+                className="object-cover object-[50%_22%]"
                 priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#010101]/80 via-transparent to-transparent pointer-events-none" />

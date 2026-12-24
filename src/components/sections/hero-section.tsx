@@ -99,12 +99,12 @@ const HeroSection = () => {
         <div className="relative lg:w-[420px] xl:w-[460px] w-full shrink-0 order-first lg:order-last">
           <div className="relative overflow-hidden rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] h-[340px] sm:h-[420px] lg:h-auto lg:[aspect-ratio:3/4] shadow-[0_20px_50px_rgba(0,0,0,0.28)]">
             <Image
-              src="/coach-josh-hero.webp"
+              src="/coach-josh-home.jpg"
               alt="Coach Josh, Boxing Coach"
               fill
               sizes="(max-width: 1024px) 100vw, 460px"
               quality={90}
-              className="object-cover object-[50%_42%]"
+              className="object-cover object-[50%_20%]"
               priority
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#010101]/80 via-transparent to-transparent pointer-events-none" />

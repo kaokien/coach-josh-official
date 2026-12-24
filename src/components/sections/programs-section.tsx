@@ -57,7 +57,7 @@ const DIGITAL_COURSES = [
     badge: 'Solo · 22 Min · No Gear',
     description:
       '22-minute follow-along home workout covering stance, punch mechanics, footwork, and fluid boxing rhythm with no equipment needed.',
-    thumbnail: '/images/courses/shadow-boxing.jpg',
+    thumbnail: '/images/courses/shadow-boxing-stance.jpg',
     ctaText: 'Buy now',
     featured: false,
   },
@@ -181,7 +181,7 @@ const ProgramsSection = () => {
               }`}
             >
               {/* Full-Width 16:9 Course Thumbnail */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-white">
+              <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-card)]">
                 <Image
                   src={course.thumbnail}
                   alt={course.title}
