@@ -432,12 +432,12 @@ select:focus {
    ============================================ */
 @page media-kit {
   size: letter;
-  margin: 0.45in;
+  margin: 0;
 }
 
 @page media-kit:first {
   size: letter;
-  margin: 0.45in;
+  margin: 0;
 }
 
 @media print {
@@ -621,6 +621,12 @@ select:focus {
     color: #2563EB !important;
     text-decoration: underline !important;
     text-decoration-color: #93C5FD !important;
+  }
+
+  /* Media kit links keep the kit's own colors */
+  .media-kit-print a[href] {
+    color: inherit !important;
+    text-decoration: none !important;
   }
 
   /* Video/social links (Blueprint Ebook only): highlighted card treatment */
