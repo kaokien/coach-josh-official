@@ -40,10 +40,6 @@ export function CopyEmailButton({ className = '' }: { className?: string }) {
 }
 
 export function MediaKitHeroActions() {
-  const handlePrintPdf = () => {
-    window.print();
-  };
-
   return (
     <div className="flex flex-wrap items-center gap-3 no-print">
       <a
@@ -55,14 +51,14 @@ export function MediaKitHeroActions() {
         <ArrowDown size={14} />
       </a>
 
-      <button
-        type="button"
-        onClick={handlePrintPdf}
+      <a
+        href="/coach-josh-media-kit.pdf"
+        download="Coach-Josh-Media-Kit.pdf"
         className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-card)] bg-[var(--bg-card)] px-5 py-3 text-xs sm:text-sm font-semibold text-[var(--text-primary)] hover:border-[#c9a747] hover:text-[var(--gold-text)] transition-colors"
       >
         <FileDown size={15} className="text-[#c9a747]" />
-        Save PDF Media Kit
-      </button>
+        Download Media Kit
+      </a>
 
       <CopyEmailButton />
     </div>
