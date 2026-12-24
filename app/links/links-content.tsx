@@ -211,7 +211,7 @@ const ResourceLink = ({
 }: {
   href: string;
   title: string;
-  subtitle: string;
+  subtitle: React.ReactNode;
   icon: React.ComponentType<{ size?: number; className?: string }>;
   internal?: boolean;
   isLight: boolean;
@@ -599,7 +599,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
             <ResourceLink
               href="mailto:COACHJOSHOFFICIAL@PLAYERSCLUBLLC.COM"
               title="Contact for Partnerships"
-              subtitle="COACHJOSHOFFICIAL@PLAYERSCLUBLLC.COM"
+              subtitle={<>coachjoshofficial@<wbr />playersclubllc.com</>}
               icon={Mail}
               isLight={isLight}
             />
@@ -654,6 +654,17 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
             TikTok
           </a>
         </footer>
+
+        <div className="mt-4 text-center">
+          <Link
+            href="/"
+            className={`inline-block px-4 py-3 text-xs font-medium underline underline-offset-4 hover:text-[#c9a747] transition-colors ${
+              isLight ? 'text-slate-500' : 'text-[#8f8f8f]'
+            }`}
+          >
+            Visit full site
+          </Link>
+        </div>
       </div>
     </main>
   );
