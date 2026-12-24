@@ -82,6 +82,7 @@ const PARTNERSHIP_FORMATS = [
 ];
 
 const BUDGET_RANGES = [
+  '$500 - $1.5K',
   '$1.5K - $3K',
   '$3K - $7.5K',
   '$7.5K - $15K',
@@ -99,7 +100,7 @@ export default function SponsorFormatsAndInquiry() {
   const [brand, setBrand] = useState('');
   const [email, setEmail] = useState('');
   const [format, setFormat] = useState(PARTNERSHIP_FORMATS[0].id);
-  const [budget, setBudget] = useState(BUDGET_RANGES[1]);
+  const [budget, setBudget] = useState('');
   const [timeline, setTimeline] = useState(TIMELINES[1]);
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -129,7 +130,7 @@ export default function SponsorFormatsAndInquiry() {
       `Brand / Agency: ${brandLabel}`,
       `Work Email: ${emailLabel}`,
       `Partnership Format: ${format}`,
-      `Estimated Budget: ${budget}`,
+      `Estimated Budget: ${budget || 'Not specified'}`,
       `Target Launch: ${timeline}`,
       ``,
       `Campaign Goals / Product Info:`,
@@ -142,7 +143,7 @@ export default function SponsorFormatsAndInquiry() {
 
   const buildSubject = () => {
     const brandLabel = brand.trim() || 'Brand Inquiry';
-    return `[Partnership Inquiry] ${brandLabel} | ${format} (${budget})`;
+    return `[Partnership Inquiry] ${brandLabel} | ${format}${budget ? ` (${budget})` : ''}`;
   };
 
   const mailtoHref = `mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent(
@@ -384,7 +385,7 @@ export default function SponsorFormatsAndInquiry() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">
-                    Estimated Budget
+                    Estimated Budget (Optional)
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     {BUDGET_RANGES.map((range) => {
@@ -393,8 +394,9 @@ export default function SponsorFormatsAndInquiry() {
                         <button
                           key={range}
                           type="button"
-                          onClick={() => setBudget(range)}
-                          className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-all ${
+                          aria-pressed={active}
+                          onClick={() => setBudget(active ? '' : range)}
+                          className={`last:col-span-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all ${
                             active
                               ? 'border-[#c9a747] bg-[var(--gold-badge-bg)] text-[var(--gold-text)]'
                               : 'border-[var(--border-card)] bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:border-[#c9a747]/40 hover:text-[var(--text-primary)]'
