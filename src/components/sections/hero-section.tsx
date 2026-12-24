@@ -90,7 +90,7 @@ const HeroSection = () => {
               >
                 5.0 ★
               </div>
-              <div className="text-xs font-medium text-[var(--text-muted)]">37+ Google Reviews</div>
+              <div className="text-xs font-medium text-[var(--text-muted)]">55+ Google Reviews</div>
             </div>
           </div>
         </div>
