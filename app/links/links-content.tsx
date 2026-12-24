@@ -382,7 +382,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
               isLight ? 'text-slate-500' : 'text-[#8f8f8f]'
             }`}
           >
-            Boxing coach · 700K+ followers · Hamden, CT
+            Boxing coach · 800K+ followers · Hamden, CT
           </p>
 
           {/* Compact Social Proof & Icons */}
@@ -396,7 +396,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
                 isLight ? 'text-[#9a7b24]' : 'text-[#c9a747]'
               }`}
             >
-              700K+ Followers · 150M+ Views
+              800K+ Followers · 150M+ Views
             </span>
             <span className={isLight ? 'text-slate-300' : 'text-white/20'}>
               |
@@ -607,7 +607,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
             <ResourceLink
               href="/ugc"
               title="Brand Collaborations &amp; Media Kit"
-              subtitle="700K+ followers · 150M+ organic views · Audience metrics"
+              subtitle="800K+ followers · 150M+ organic views · Audience metrics"
               icon={Sparkles}
               internal
               isLight={isLight}

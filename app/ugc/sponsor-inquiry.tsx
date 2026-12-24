@@ -40,7 +40,7 @@ const PARTNERSHIP_FORMATS = [
     badge: 'Organic Reach',
     popular: false,
     title: 'Sponsored Reels & TikToks',
-    subtitle: 'Native organic integration posted to Coach Josh’s 700K+ channels',
+    subtitle: 'Native organic integration posted to Coach Josh’s 800K+ channels',
     deliverables: [
       'Dedicated or integrated short-form video post',
       'Cross-posting options (IG Reels, TikTok, YouTube Shorts)',

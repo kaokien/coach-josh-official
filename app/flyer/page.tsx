@@ -144,7 +144,7 @@ export default function PremiumFlyer() {
                                     {[1, 2, 3, 4, 5].map(i => <Star key={i} className="w-3 h-3 text-yellow-500 fill-yellow-500" />)}
                                 </div>
                                 <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-gray-200 ml-1">
-                                    <span className="text-red-400">100M+ VIEWS,</span> COACHED BY <span className="text-red-400">TWO</span> WORLD CHAMPIONS
+                                    <span className="text-red-400">150M+ VIEWS,</span> COACHED BY <span className="text-red-400">TWO</span> WORLD CHAMPIONS
                                 </span>
                             </div>
 

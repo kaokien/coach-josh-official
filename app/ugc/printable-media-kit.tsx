@@ -127,10 +127,10 @@ export default function PrintableMediaKit() {
             {/* 4 Key Headline Metrics */}
             <div className="grid grid-cols-4 gap-2.5 mt-4">
               {[
-                { value: '700K+', label: 'Combined Followers' },
+                { value: '800K+', label: 'Combined Followers' },
                 { value: '150M+', label: 'Organic Views' },
-                { value: '84%', label: 'Male Audience' },
-                { value: '64%', label: 'US / UK / CA / AU' },
+                { value: '90%', label: 'Male Audience' },
+                { value: '75%', label: 'Ages 18-44' },
               ].map((s) => (
                 <div
                   key={s.label}
@@ -181,7 +181,7 @@ export default function PrintableMediaKit() {
               The Digital <span style={{ color: '#9a7b24' }}>Footprint</span>
             </h2>
             <span className="text-[10px] font-medium text-[#64748B]">
-              4M+ Total Engagements · Live analytics exports available on request
+              4M+ Total Engagements · +21K on Facebook · Live analytics on request
             </span>
           </div>
 
@@ -190,22 +190,22 @@ export default function PrintableMediaKit() {
               {
                 code: 'IG',
                 name: 'Instagram',
-                stat: '637K Followers',
-                sub: '13.0M 90-Day Views',
+                stat: '690K Followers',
+                sub: '65M+ 90-Day Views',
                 highlight: true,
               },
               {
                 code: 'TT',
                 name: 'TikTok',
-                stat: '60.7K Followers',
-                sub: '3.4M Likes · 5.6M Views',
+                stat: '66.8K Followers',
+                sub: '3.9M Likes · 5.6M Views',
                 highlight: false,
               },
               {
                 code: 'YT',
                 name: 'YouTube',
-                stat: '50K Subscribers',
-                sub: '5.0M 90-Day Views',
+                stat: '57K Subscribers',
+                sub: '23.7M Views · 1.9M in 28 Days',
                 highlight: false,
               },
             ].map((p) => (
@@ -252,19 +252,19 @@ export default function PrintableMediaKit() {
                 }}
                 className="text-4xl leading-none"
               >
-                84%
+                90%
               </span>
               <span className="text-xs font-bold uppercase text-[#0F172A]">Male</span>
             </div>
             <div className="w-full h-2 rounded-full bg-[#E2E8F0] overflow-hidden my-2.5">
               <div
                 className="h-full rounded-full"
-                style={{ width: '84%', backgroundColor: '#c9a747' }}
+                style={{ width: '90%', backgroundColor: '#c9a747' }}
               />
             </div>
             <div className="flex justify-between text-[10px] text-[#475569] font-medium">
-              <span>Female: 14%</span>
-              <span>Other: 2%</span>
+              <span>Female / Other: 10%</span>
+              <span>Instagram, Dec 2026</span>
             </div>
           </div>
 
@@ -281,32 +281,44 @@ export default function PrintableMediaKit() {
                 }}
                 className="text-4xl leading-none"
               >
-                73%
+                75%
               </span>
-              <span className="text-xs font-bold uppercase text-[#0F172A]">Ages 18-34</span>
+              <span className="text-xs font-bold uppercase text-[#0F172A]">Ages 18-44</span>
             </div>
             <div className="space-y-1.5 mt-2">
               <div>
                 <div className="flex justify-between text-[10px] text-[#475569] font-medium">
                   <span>18-24</span>
-                  <span>37%</span>
+                  <span>17%</span>
                 </div>
                 <div className="w-full h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden">
                   <div
                     className="h-full rounded-full"
-                    style={{ width: '37%', backgroundColor: '#c9a747' }}
+                    style={{ width: '17%', backgroundColor: '#c9a747' }}
                   />
                 </div>
               </div>
               <div>
                 <div className="flex justify-between text-[10px] text-[#475569] font-medium">
                   <span>25-34</span>
-                  <span>36%</span>
+                  <span>33%</span>
                 </div>
                 <div className="w-full h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden">
                   <div
                     className="h-full rounded-full"
-                    style={{ width: '36%', backgroundColor: '#b39032' }}
+                    style={{ width: '33%', backgroundColor: '#b39032' }}
+                  />
+                </div>
+              </div>
+              <div>
+                <div className="flex justify-between text-[10px] text-[#475569] font-medium">
+                  <span>35-44</span>
+                  <span>24%</span>
+                </div>
+                <div className="w-full h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden">
+                  <div
+                    className="h-full rounded-full"
+                    style={{ width: '24%', backgroundColor: '#d9c07a' }}
                   />
                 </div>
               </div>
@@ -316,7 +328,7 @@ export default function PrintableMediaKit() {
           {/* Top Regions */}
           <div className="rounded-xl border border-[#CBD5E1] p-4">
             <div className="text-[10px] font-bold uppercase tracking-widest text-[#64748B]">
-              Top Regions (64% Tier-1)
+              Top Regions
             </div>
             <div className="flex items-baseline gap-2 mt-1">
               <span
@@ -326,22 +338,22 @@ export default function PrintableMediaKit() {
                 }}
                 className="text-4xl leading-none"
               >
-                46%
+                31%
               </span>
               <span className="text-xs font-bold uppercase text-[#0F172A]">United States</span>
             </div>
             <div className="space-y-1 mt-2 text-[10px] text-[#334155]">
               <div className="flex justify-between">
+                <span>India</span>
+                <span className="font-bold">11%</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Brazil</span>
+                <span className="font-bold">5%</span>
+              </div>
+              <div className="flex justify-between">
                 <span>United Kingdom</span>
-                <span className="font-bold">6%</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Canada</span>
-                <span className="font-bold">6%</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Australia</span>
-                <span className="font-bold">6%</span>
+                <span className="font-bold">4%</span>
               </div>
             </div>
           </div>
