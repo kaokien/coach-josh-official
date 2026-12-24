@@ -472,6 +472,11 @@ select:focus {
     print-color-adjust: exact !important;
   }
 
+  /* Print the kit alone: banners and widgets would overlap it or add a blank page */
+  body:has(.media-kit-print) *:not(:has(.media-kit-print), .media-kit-print, .media-kit-print *) {
+    display: none !important;
+  }
+
   /* Hide non-printable elements */
   .no-print,
   nav,

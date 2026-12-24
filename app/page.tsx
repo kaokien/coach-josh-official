@@ -4,7 +4,7 @@ import LandingPage from '@/components/landing-page';
 
 export const metadata = {
   title: 'Coach Josh Official | Boxing Training & Fight IQ',
-  description: 'Master the slip, the shift, and the science of striking. Technical drills from the 50M+ view TikTok coach. Online programs & 1-on-1 training.',
+  description: 'Master the slip, the shift, and the science of striking. Technical drills from the coach behind 150M+ views. Online programs & 1-on-1 training.',
   openGraph: {
     title: 'Coach Josh Official | Boxing Training',
     description: 'Stop throwing arm punches. Master the science of striking.',

@@ -23,11 +23,11 @@ import PrintableMediaKit from './printable-media-kit';
 export const metadata: Metadata = {
   title: 'Partner with Coach Josh | Media Kit, UGC & Sponsorships',
   description:
-    'Official media kit for Coach Josh. Tap into 700K+ followers and 150M+ organic views across combat sports and fitness. Sponsored integrations, paid social UGC ads, and live event coverage.',
+    'Official media kit for Coach Josh. Tap into 800K+ followers and 150M+ organic views across combat sports and fitness. Sponsored integrations, paid social UGC ads, and live event coverage.',
   openGraph: {
     title: 'Partner with Coach Josh | Media Kit, UGC & Sponsorships',
     description:
-      '700K+ followers, 150M+ organic views, 84% male 18-34 audience. Authentic UGC, sponsored posts, and brand partnerships.',
+      '800K+ followers, 150M+ organic views, 90% male, 75% ages 18-44 on Instagram. Authentic UGC, sponsored posts, and brand partnerships.',
     images: ['/og-image.jpg'],
   },
 };
@@ -149,17 +149,19 @@ const StatsBar = () => (
       style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
       className="flex animate-marquee whitespace-nowrap font-display text-xl sm:text-2xl tracking-widest text-[var(--gold-text)] uppercase"
     >
-      <span className="mx-5">700K+ FOLLOWERS</span> ·
+      <span className="mx-5">800K+ FOLLOWERS</span> ·
       <span className="mx-5">150M+ ORGANIC VIEWS</span> ·
-      <span className="mx-5">84% MALE 18-34</span> ·
-      <span className="mx-5">64% TIER-1 MARKETS</span> ·
+      <span className="mx-5">90% MALE</span> ·
+      <span className="mx-5">75% AGES 18-44</span> ·
+      <span className="mx-5">TOP MARKET: USA</span> ·
       <span className="mx-5">944K+ CES BOXING CAMPAIGN</span> ·
       <span className="mx-5">6+ YEARS PRO COACHING</span> ·
       {/* Duplicate for infinite loop */}
-      <span className="mx-5">700K+ FOLLOWERS</span> ·
+      <span className="mx-5">800K+ FOLLOWERS</span> ·
       <span className="mx-5">150M+ ORGANIC VIEWS</span> ·
-      <span className="mx-5">84% MALE 18-34</span> ·
-      <span className="mx-5">64% TIER-1 MARKETS</span> ·
+      <span className="mx-5">90% MALE</span> ·
+      <span className="mx-5">75% AGES 18-44</span> ·
+      <span className="mx-5">TOP MARKET: USA</span> ·
       <span className="mx-5">944K+ CES BOXING CAMPAIGN</span> ·
       <span className="mx-5">6+ YEARS PRO COACHING</span>
     </div>
@@ -218,10 +220,10 @@ export default function UGCPage() {
             {/* At-a-Glance Buyer Proof Chips */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
               {[
-                { value: '700K+', label: 'Followers' },
+                { value: '800K+', label: 'Followers' },
                 { value: '150M+', label: 'Organic Views' },
-                { value: '84%', label: 'Male Audience' },
-                { value: '64%', label: 'US / UK / CA / AU' },
+                { value: '90%', label: 'Male Audience' },
+                { value: '75%', label: 'Ages 18-44' },
               ].map((stat) => (
                 <div
                   key={stat.label}
@@ -365,7 +367,7 @@ export default function UGCPage() {
                 style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
                 className="font-display text-6xl md:text-7xl font-normal tracking-wide text-[#c9a747]"
               >
-                <CountUpStat end={700} suffix="K+" />
+                <CountUpStat end={800} suffix="K+" />
               </div>
               <div className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)] mt-1">
                 Combined Followers
@@ -413,10 +415,10 @@ export default function UGCPage() {
                 TikTok
               </div>
               <div className="text-base font-bold text-[var(--gold-text)] mt-1">
-                <CountUpStat end={60.7} decimals={1} suffix="K Followers" />
+                <CountUpStat end={66.8} decimals={1} suffix="K Followers" />
               </div>
               <div className="text-xs text-[var(--text-muted)] mt-1">
-                3.4M Likes · 5.6M Views
+                3.9M Likes · 5.6M Views
               </div>
             </div>
 
@@ -436,10 +438,10 @@ export default function UGCPage() {
                 Instagram
               </div>
               <div className="text-base font-bold text-[var(--gold-text)] mt-1">
-                <CountUpStat end={637} suffix="K Followers" />
+                <CountUpStat end={690} suffix="K Followers" />
               </div>
               <div className="text-xs text-[var(--text-muted)] mt-1">
-                13.0M 90-Day Views
+                65M+ 90-Day Views
               </div>
             </div>
 
@@ -459,16 +461,16 @@ export default function UGCPage() {
                 YouTube
               </div>
               <div className="text-base font-bold text-[var(--gold-text)] mt-1">
-                <CountUpStat end={50} suffix="K Subs" />
+                <CountUpStat end={57} suffix="K Subs" />
               </div>
               <div className="text-xs text-[var(--text-muted)] mt-1">
-                5.0M 90-Day Views
+                23.7M Views · 1.9M in 28 Days
               </div>
             </div>
           </div>
 
           <p className="mt-6 text-center text-xs text-[var(--text-muted)]">
-            Live platform screenshots &amp; latest 30/90-day analytics exports available upon request.
+            Plus 21K followers on Facebook. Live platform screenshots &amp; latest 30/90-day analytics exports available upon request.
           </p>
         </div>
       </section>
@@ -478,7 +480,7 @@ export default function UGCPage() {
         <div className="max-w-6xl mx-auto">
           <div className="mb-14 text-center">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-3.5 py-1 text-xs font-semibold text-[var(--gold-text)]">
-              High Purchasing Power · 64% Tier-1 Markets
+              Instagram Audience
             </div>
             <h2
               style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
@@ -487,7 +489,7 @@ export default function UGCPage() {
               Audience <span className="text-[#c9a747]">Demographics</span>
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-muted)] mt-2">
-              Concentrated in high-converting English-speaking markets and prime athletic buying ages.
+              Source: Instagram account report, Sep 11 – Dec 9, 2026.
             </p>
           </div>
 
@@ -508,18 +510,17 @@ export default function UGCPage() {
                   style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
                   className="font-display text-6xl font-normal text-[#c9a747]"
                 >
-                  <CountUpStat end={84} suffix="%" />
+                  <CountUpStat end={90} suffix="%" />
                 </div>
                 <div className="text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
                   Male
                 </div>
               </div>
               <div className="w-full rounded-full bg-[var(--bg-subtle)] h-2.5 overflow-hidden mb-4">
-                <div className="bg-[#c9a747] h-full rounded-full" style={{ width: '84%' }} />
+                <div className="bg-[#c9a747] h-full rounded-full" style={{ width: '90%' }} />
               </div>
               <div className="flex justify-between text-xs font-medium text-[var(--text-muted)]">
-                <span>Female: 14%</span>
-                <span>Other: 2%</span>
+                <span>Female / Other: 10%</span>
               </div>
             </div>
 
@@ -539,29 +540,38 @@ export default function UGCPage() {
                   style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
                   className="font-display text-6xl font-normal text-[#c9a747]"
                 >
-                  <CountUpStat end={73} suffix="%" />
+                  <CountUpStat end={75} suffix="%" />
                 </div>
                 <div className="text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
-                  Ages 18-34
+                  Ages 18-44
                 </div>
               </div>
               <div className="space-y-3">
                 <div>
                   <div className="flex justify-between text-xs font-medium text-[var(--text-muted)] mb-1">
                     <span>18-24</span>
-                    <span>37%</span>
+                    <span>17%</span>
                   </div>
                   <div className="w-full rounded-full bg-[var(--bg-subtle)] h-2 overflow-hidden">
-                    <div className="bg-[#c9a747] h-full rounded-full" style={{ width: '37%' }} />
+                    <div className="bg-[#c9a747] h-full rounded-full" style={{ width: '17%' }} />
                   </div>
                 </div>
                 <div>
                   <div className="flex justify-between text-xs font-medium text-[var(--text-muted)] mb-1">
                     <span>25-34</span>
-                    <span>36%</span>
+                    <span>33%</span>
                   </div>
                   <div className="w-full rounded-full bg-[var(--bg-subtle)] h-2 overflow-hidden">
-                    <div className="bg-[#c9a747]/75 h-full rounded-full" style={{ width: '36%' }} />
+                    <div className="bg-[#c9a747]/75 h-full rounded-full" style={{ width: '33%' }} />
+                  </div>
+                </div>
+                <div>
+                  <div className="flex justify-between text-xs font-medium text-[var(--text-muted)] mb-1">
+                    <span>35-44</span>
+                    <span>24%</span>
+                  </div>
+                  <div className="w-full rounded-full bg-[var(--bg-subtle)] h-2 overflow-hidden">
+                    <div className="bg-[#c9a747]/50 h-full rounded-full" style={{ width: '24%' }} />
                   </div>
                 </div>
               </div>
@@ -583,7 +593,7 @@ export default function UGCPage() {
                   style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
                   className="font-display text-6xl font-normal text-[#c9a747]"
                 >
-                  <CountUpStat end={46} suffix="%" />
+                  <CountUpStat end={31} suffix="%" />
                 </div>
                 <div className="text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
                   USA
@@ -593,23 +603,23 @@ export default function UGCPage() {
                 <li className="flex justify-between items-center">
                   <div className="flex items-center gap-2.5">
                     <span className="w-2 h-2 rounded-full bg-[#c9a747]" />
-                    United Kingdom
+                    India
                   </div>
-                  <span className="font-semibold text-[var(--gold-text)]">6%</span>
+                  <span className="font-semibold text-[var(--gold-text)]">11%</span>
                 </li>
                 <li className="flex justify-between items-center">
                   <div className="flex items-center gap-2.5">
                     <span className="w-2 h-2 rounded-full bg-[#c9a747]/75" />
-                    Canada
+                    Brazil
                   </div>
-                  <span className="font-semibold text-[var(--gold-text)]">6%</span>
+                  <span className="font-semibold text-[var(--gold-text)]">5%</span>
                 </li>
                 <li className="flex justify-between items-center">
                   <div className="flex items-center gap-2.5">
                     <span className="w-2 h-2 rounded-full bg-[#c9a747]/50" />
-                    Australia
+                    United Kingdom
                   </div>
-                  <span className="font-semibold text-[var(--gold-text)]">6%</span>
+                  <span className="font-semibold text-[var(--gold-text)]">4%</span>
                 </li>
               </ul>
             </div>

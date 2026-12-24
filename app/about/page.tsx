@@ -18,11 +18,11 @@ import Footer from '@/components/layout/footer';
 export const metadata: Metadata = {
   title: 'About Coach Josh | Coach Josh Official',
   description:
-    'Meet Coach Josh, professional boxing coach and creator with 700K+ followers and 150M+ views. Learn about his training philosophy, background, and approach to building fighters from the ground up.',
+    'Meet Coach Josh, professional boxing coach and creator with 800K+ followers and 150M+ views. Learn about his training philosophy, background, and approach to building fighters from the ground up.',
   openGraph: {
     title: 'About Coach Josh | Boxing Coach & Creator',
     description:
-      'Professional boxing coach with 700K+ followers and 150M+ views. Mechanics over muscle. Fundamentals-first training.',
+      'Professional boxing coach with 800K+ followers and 150M+ views. Mechanics over muscle. Fundamentals-first training.',
     images: ['/og-image.jpg'],
   },
 };
@@ -95,7 +95,7 @@ export default function AboutPage() {
                 <div className="mt-4 h-1 w-16 rounded-full bg-[#c9a747]" />
 
                 <p className="mt-6 text-base sm:text-lg text-[var(--text-muted)] max-w-lg leading-relaxed">
-                  Professional boxing coach and creator with 700K+ followers and 150M+ views teaching the science of striking.
+                  Professional boxing coach and creator with 800K+ followers and 150M+ views teaching the science of striking.
                 </p>
               </div>
 
@@ -130,7 +130,7 @@ export default function AboutPage() {
         <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-section-alt)]">
           <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 divide-x divide-[var(--border-subtle)]">
             {[
-              { value: '700K+', label: 'Followers' },
+              { value: '800K+', label: 'Followers' },
               { value: '150M+', label: 'Total Views' },
               { value: '6+', label: 'Years Coaching' },
               { value: '60+', label: 'Video Lessons' },

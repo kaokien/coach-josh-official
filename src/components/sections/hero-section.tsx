@@ -20,7 +20,7 @@ const HeroSection = () => {
           {/* Pill badge */}
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-4 py-1.5 text-xs font-semibold tracking-wide text-[var(--gold-text)]">
             <span className="h-2 w-2 rounded-full bg-[#c9a747] animate-pulse" />
-            Boxing Coach · 700K+ Followers · Hamden, CT
+            Boxing Coach · 800K+ Followers · Hamden, CT
           </div>
 
           {/* Headline */}
@@ -61,7 +61,7 @@ const HeroSection = () => {
                 style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
                 className="font-display text-4xl font-normal tracking-wide text-[var(--gold-text)]"
               >
-                700K+
+                800K+
               </div>
               <div className="text-xs font-medium text-[var(--text-muted)]">Followers</div>
             </div>

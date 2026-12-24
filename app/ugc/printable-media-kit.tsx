@@ -79,10 +79,10 @@ export default function PrintableMediaKit() {
       {/* ═══════════════════════════════════════════════
           PAGE 1: OVERVIEW, STATS, DEMOGRAPHICS & BRAND PROOF
          ═══════════════════════════════════════════════ */}
-      <div className="space-y-5">
+      <div className="space-y-3.5">
         {/* Top Masthead Bar */}
         <div
-          className="flex items-center justify-between rounded-xl px-6 py-4 text-white"
+          className="break-inside-avoid flex items-center justify-between rounded-xl px-6 py-3 text-white"
           style={{ backgroundColor: '#090909' }}
         >
           <div>
@@ -105,7 +105,7 @@ export default function PrintableMediaKit() {
         </div>
 
         {/* Hero Row */}
-        <div className="flex items-stretch gap-5">
+        <div className="break-inside-avoid flex items-stretch gap-5">
           <div className="flex-1 flex flex-col justify-between">
             <div>
               <h1
@@ -127,10 +127,10 @@ export default function PrintableMediaKit() {
             {/* 4 Key Headline Metrics */}
             <div className="grid grid-cols-4 gap-2.5 mt-4">
               {[
-                { value: '700K+', label: 'Combined Followers' },
+                { value: '800K+', label: 'Combined Followers' },
                 { value: '150M+', label: 'Organic Views' },
-                { value: '84%', label: 'Male Audience' },
-                { value: '64%', label: 'US / UK / CA / AU' },
+                { value: '90%', label: 'Male Audience' },
+                { value: '75%', label: 'Ages 18-44' },
               ].map((s) => (
                 <div
                   key={s.label}
@@ -155,24 +155,25 @@ export default function PrintableMediaKit() {
           </div>
 
           {/* Crisp Portrait Photo (Standard img for guaranteed PDF render) */}
-          <div className="w-[155px] shrink-0 overflow-hidden rounded-xl border border-[#CBD5E1]">
+          <div className="relative w-[155px] shrink-0 overflow-hidden rounded-xl border border-[#CBD5E1]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/coach-josh-hero.webp"
               alt="Coach Josh"
               style={{
-                width: '155px',
-                height: '200px',
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
                 objectFit: 'cover',
                 objectPosition: '50% 40%',
-                display: 'block',
               }}
             />
           </div>
         </div>
 
         {/* Digital Footprint & Platform Breakdown */}
-        <div className="rounded-xl border border-[#CBD5E1] p-4">
+        <div className="break-inside-avoid rounded-xl border border-[#CBD5E1] p-4">
           <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2 mb-3">
             <h2
               style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
@@ -181,7 +182,7 @@ export default function PrintableMediaKit() {
               The Digital <span style={{ color: '#9a7b24' }}>Footprint</span>
             </h2>
             <span className="text-[10px] font-medium text-[#64748B]">
-              4M+ Total Engagements · Live analytics exports available on request
+              4M+ Total Engagements · +21K on Facebook · Live analytics on request
             </span>
           </div>
 
@@ -190,22 +191,22 @@ export default function PrintableMediaKit() {
               {
                 code: 'IG',
                 name: 'Instagram',
-                stat: '637K Followers',
-                sub: '13.0M 90-Day Views',
+                stat: '690K Followers',
+                sub: '65M+ 90-Day Views',
                 highlight: true,
               },
               {
                 code: 'TT',
                 name: 'TikTok',
-                stat: '60.7K Followers',
-                sub: '3.4M Likes · 5.6M Views',
+                stat: '66.8K Followers',
+                sub: '3.9M Likes · 5.6M Views',
                 highlight: false,
               },
               {
                 code: 'YT',
                 name: 'YouTube',
-                stat: '50K Subscribers',
-                sub: '5.0M 90-Day Views',
+                stat: '57K Subscribers',
+                sub: '23.7M Views · 1.9M in 28 Days',
                 highlight: false,
               },
             ].map((p) => (
@@ -238,7 +239,7 @@ export default function PrintableMediaKit() {
         </div>
 
         {/* Audience Demographics */}
-        <div className="grid grid-cols-3 gap-3">
+        <div className="break-inside-avoid grid grid-cols-3 gap-3">
           {/* Gender */}
           <div className="rounded-xl border border-[#CBD5E1] p-4">
             <div className="text-[10px] font-bold uppercase tracking-widest text-[#64748B]">
@@ -252,19 +253,19 @@ export default function PrintableMediaKit() {
                 }}
                 className="text-4xl leading-none"
               >
-                84%
+                90%
               </span>
               <span className="text-xs font-bold uppercase text-[#0F172A]">Male</span>
             </div>
             <div className="w-full h-2 rounded-full bg-[#E2E8F0] overflow-hidden my-2.5">
               <div
                 className="h-full rounded-full"
-                style={{ width: '84%', backgroundColor: '#c9a747' }}
+                style={{ width: '90%', backgroundColor: '#c9a747' }}
               />
             </div>
             <div className="flex justify-between text-[10px] text-[#475569] font-medium">
-              <span>Female: 14%</span>
-              <span>Other: 2%</span>
+              <span>Female / Other: 10%</span>
+              <span>Instagram, Dec 2026</span>
             </div>
           </div>
 
@@ -281,32 +282,44 @@ export default function PrintableMediaKit() {
                 }}
                 className="text-4xl leading-none"
               >
-                73%
+                75%
               </span>
-              <span className="text-xs font-bold uppercase text-[#0F172A]">Ages 18-34</span>
+              <span className="text-xs font-bold uppercase text-[#0F172A]">Ages 18-44</span>
             </div>
             <div className="space-y-1.5 mt-2">
               <div>
                 <div className="flex justify-between text-[10px] text-[#475569] font-medium">
                   <span>18-24</span>
-                  <span>37%</span>
+                  <span>17%</span>
                 </div>
                 <div className="w-full h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden">
                   <div
                     className="h-full rounded-full"
-                    style={{ width: '37%', backgroundColor: '#c9a747' }}
+                    style={{ width: '17%', backgroundColor: '#c9a747' }}
                   />
                 </div>
               </div>
               <div>
                 <div className="flex justify-between text-[10px] text-[#475569] font-medium">
                   <span>25-34</span>
-                  <span>36%</span>
+                  <span>33%</span>
                 </div>
                 <div className="w-full h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden">
                   <div
                     className="h-full rounded-full"
-                    style={{ width: '36%', backgroundColor: '#b39032' }}
+                    style={{ width: '33%', backgroundColor: '#b39032' }}
+                  />
+                </div>
+              </div>
+              <div>
+                <div className="flex justify-between text-[10px] text-[#475569] font-medium">
+                  <span>35-44</span>
+                  <span>24%</span>
+                </div>
+                <div className="w-full h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden">
+                  <div
+                    className="h-full rounded-full"
+                    style={{ width: '24%', backgroundColor: '#d9c07a' }}
                   />
                 </div>
               </div>
@@ -316,7 +329,7 @@ export default function PrintableMediaKit() {
           {/* Top Regions */}
           <div className="rounded-xl border border-[#CBD5E1] p-4">
             <div className="text-[10px] font-bold uppercase tracking-widest text-[#64748B]">
-              Top Regions (64% Tier-1)
+              Top Regions
             </div>
             <div className="flex items-baseline gap-2 mt-1">
               <span
@@ -326,29 +339,29 @@ export default function PrintableMediaKit() {
                 }}
                 className="text-4xl leading-none"
               >
-                46%
+                31%
               </span>
               <span className="text-xs font-bold uppercase text-[#0F172A]">United States</span>
             </div>
             <div className="space-y-1 mt-2 text-[10px] text-[#334155]">
               <div className="flex justify-between">
+                <span>India</span>
+                <span className="font-bold">11%</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Brazil</span>
+                <span className="font-bold">5%</span>
+              </div>
+              <div className="flex justify-between">
                 <span>United Kingdom</span>
-                <span className="font-bold">6%</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Canada</span>
-                <span className="font-bold">6%</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Australia</span>
-                <span className="font-bold">6%</span>
+                <span className="font-bold">4%</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Trusted Partners + Best-Fit Categories */}
-        <div className="rounded-xl border border-[#CBD5E1] p-4 space-y-3">
+        <div className="break-inside-avoid rounded-xl border border-[#CBD5E1] p-4 space-y-3">
           <div className="grid grid-cols-3 gap-3">
             {[
               {
@@ -408,10 +421,10 @@ export default function PrintableMediaKit() {
       {/* ═══════════════════════════════════════════════
           PAGE 2: DELIVERABLES, CASE STUDY, PROCESS & FAQS
          ═══════════════════════════════════════════════ */}
-      <div className="space-y-5" style={{ pageBreakBefore: 'always', breakBefore: 'page' }}>
+      <div className="space-y-3.5" style={{ pageBreakBefore: 'always', breakBefore: 'page' }}>
         {/* Ways to Partner */}
-        <div>
-          <div className="flex items-baseline justify-between mb-3">
+        <div className="break-inside-avoid">
+          <div className="flex items-baseline justify-between mb-2">
             <h2
               style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
               className="text-3xl uppercase tracking-wide text-[#0F172A]"
@@ -427,7 +440,7 @@ export default function PrintableMediaKit() {
             {PARTNERSHIP_PACKAGES.map((pkg) => (
               <div
                 key={pkg.title}
-                className="rounded-xl border p-4 flex flex-col justify-between"
+                className="rounded-xl border px-4 py-3 flex flex-col justify-between"
                 style={{
                   borderColor: pkg.tag.includes('Popular') ? '#c9a747' : '#CBD5E1',
                   backgroundColor: '#FFFFFF',
@@ -437,12 +450,12 @@ export default function PrintableMediaKit() {
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <h3
                       style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-                      className="text-xl uppercase tracking-wide text-[#0F172A]"
+                      className="text-lg leading-tight uppercase tracking-wide text-[#0F172A]"
                     >
                       {pkg.title}
                     </h3>
                     <span
-                      className="rounded-full px-2 py-0.5 text-[9px] font-bold uppercase"
+                      className="shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[9px] font-bold uppercase"
                       style={{
                         backgroundColor: pkg.tag.includes('Popular') ? '#c9a747' : '#F1F5F9',
                         color: pkg.tag.includes('Popular') ? '#010101' : '#475569',
@@ -451,7 +464,7 @@ export default function PrintableMediaKit() {
                       {pkg.tag}
                     </span>
                   </div>
-                  <ul className="mt-2 space-y-1 text-[10.5px] text-[#334155]">
+                  <ul className="mt-1.5 space-y-1 text-[10.5px] leading-snug text-[#334155]">
                     {pkg.bullets.map((b) => (
                       <li key={b} className="flex items-start gap-1.5">
                         <span style={{ color: '#9a7b24' }} className="font-bold">
@@ -462,7 +475,7 @@ export default function PrintableMediaKit() {
                     ))}
                   </ul>
                 </div>
-                <div className="mt-3 pt-2 border-t border-[#E2E8F0] text-[10px] font-semibold text-[#64748B]">
+                <div className="mt-2 pt-1.5 border-t border-[#E2E8F0] text-[10px] font-semibold text-[#64748B]">
                   Turnaround: <span className="text-[#0F172A]">{pkg.turnaround}</span>
                 </div>
               </div>
@@ -472,13 +485,13 @@ export default function PrintableMediaKit() {
 
         {/* Featured Case Study: CES Boxing */}
         <div
-          className="rounded-xl border border-[#c9a747] p-4"
+          className="break-inside-avoid rounded-xl border border-[#c9a747] px-4 py-3"
           style={{ backgroundColor: '#F8FAFC' }}
         >
-          <div className="flex items-center justify-between mb-2">
+          <div className="flex items-center justify-between mb-1.5">
             <h2
               style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-              className="text-2xl uppercase tracking-wide text-[#0F172A]"
+              className="text-2xl leading-tight uppercase tracking-wide text-[#0F172A]"
             >
               Featured Case Study: <span style={{ color: '#9a7b24' }}>CES Boxing Campaign</span>
             </h2>
@@ -486,7 +499,7 @@ export default function PrintableMediaKit() {
               Live Fight-Night Coverage
             </span>
           </div>
-          <p className="text-[11px] text-[#334155] leading-relaxed mb-3">
+          <p className="text-[11px] text-[#334155] leading-snug mb-2.5">
             Partnered with CES Boxing as their official fight night content team across multiple live events (including their July 24th fight night). Driven by Coach Josh&apos;s brand authority, real-time ringside reels, and fight breakdowns, we generated 516K+ views in a single 4-5 hour event window, pushing total campaign reach over 944K+ views.
           </p>
           <div className="grid grid-cols-4 gap-2.5">
@@ -518,7 +531,7 @@ export default function PrintableMediaKit() {
         </div>
 
         {/* How We Work */}
-        <div className="grid grid-cols-3 gap-3">
+        <div className="break-inside-avoid grid grid-cols-3 gap-3">
           {[
             {
               step: '01',
@@ -536,21 +549,23 @@ export default function PrintableMediaKit() {
               desc: 'Deliver platform-native exports and optional Spark / Partnership whitelisting access to scale.',
             },
           ].map((s) => (
-            <div key={s.step} className="rounded-xl border border-[#CBD5E1] p-3.5">
-              <div
-                style={{
-                  fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
-                  color: '#c9a747',
-                }}
-                className="text-2xl leading-none"
-              >
-                {s.step}
-              </div>
-              <div
-                style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-                className="text-lg uppercase tracking-wide text-[#0F172A] mt-0.5"
-              >
-                {s.title}
+            <div key={s.step} className="rounded-xl border border-[#CBD5E1] px-3.5 py-3">
+              <div className="flex items-baseline gap-2">
+                <div
+                  style={{
+                    fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                    color: '#c9a747',
+                  }}
+                  className="text-2xl leading-none"
+                >
+                  {s.step}
+                </div>
+                <div
+                  style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                  className="text-lg leading-tight uppercase tracking-wide text-[#0F172A]"
+                >
+                  {s.title}
+                </div>
               </div>
               <p className="text-[10px] text-[#475569] mt-1 leading-snug">{s.desc}</p>
             </div>
@@ -558,10 +573,10 @@ export default function PrintableMediaKit() {
         </div>
 
         {/* Partnership FAQs */}
-        <div className="rounded-xl border border-[#CBD5E1] p-4">
+        <div className="break-inside-avoid rounded-xl border border-[#CBD5E1] px-4 py-3">
           <h2
             style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-            className="text-2xl uppercase tracking-wide text-[#0F172A] mb-2.5"
+            className="text-2xl leading-tight uppercase tracking-wide text-[#0F172A] mb-1.5"
           >
             Partnership <span style={{ color: '#9a7b24' }}>FAQs</span>
           </h2>
@@ -577,7 +592,7 @@ export default function PrintableMediaKit() {
 
         {/* Bottom Contact Bar */}
         <div
-          className="rounded-xl px-6 py-4 text-white flex items-center justify-between"
+          className="break-inside-avoid rounded-xl px-6 py-3 text-white flex items-center justify-between"
           style={{ backgroundColor: '#090909' }}
         >
           <div>
