@@ -71,6 +71,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Pages only scroll up and down. `clip`, unlike `hidden`, keeps sticky elements working. */
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -291,6 +297,15 @@ input,
 textarea,
 select {
   font-family: var(--font-body);
+}
+
+/* iPhones zoom in on fields with text under 16px and stay zoomed, so the page slides sideways. */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
 }
 
 input:focus,

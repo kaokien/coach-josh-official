@@ -237,7 +237,7 @@ const ResourceLink = ({
             {title}
           </div>
           <div
-            className={`text-xs mt-0.5 leading-snug ${
+            className={`text-xs mt-0.5 leading-snug break-words ${
               isLight ? 'text-slate-500' : 'text-[#8f8f8f]'
             }`}
           >
