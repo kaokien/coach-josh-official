@@ -143,7 +143,7 @@ function OverviewSheet() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/media-kit-hero.jpg"
-        alt="Coach Josh coaching a boxer in his gym"
+        alt="Coach Josh throwing a straight punch in his gym"
         style={{ position: 'absolute', top: 0, right: 0, width: '470px', height: '588px' }}
       />
 
