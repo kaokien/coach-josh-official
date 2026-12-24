@@ -5,7 +5,7 @@ import { ClerkProvider } from '@clerk/nextjs';
 import ServiceWorkerRegistration from '@/components/pwa/service-worker-registration';
 import CookieNotice from '@/components/cookie-notice';
 import { ThemeProvider } from '@/components/theme-provider';
-import { Analytics } from '@vercel/analytics/react';
+import SiteAnalytics from '@/components/site-analytics';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import "./globals.css";
 
@@ -241,7 +241,7 @@ export default function RootLayout({
             {children}
             <CookieNotice />
           </ThemeProvider>
-          <Analytics />
+          <SiteAnalytics />
           <SpeedInsights />
         </body>
       </html>

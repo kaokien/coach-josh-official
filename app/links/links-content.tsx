@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useTheme } from '@/components/theme-provider';
+import { trackTap } from '@/lib/link-taps';
 import type { FeaturedVideo } from '@/lib/youtube';
 import {
   Instagram,
@@ -16,6 +17,7 @@ import {
   Sun,
   Moon,
   Play,
+  Star,
 } from 'lucide-react';
 
 // --- BRAND SOCIAL ICONS ---
@@ -34,6 +36,7 @@ const DiscordIcon = ({ className }: { className?: string }) => (
 // --- SIMPLIFIED COURSE CARD (Full-Width Top Image + Title/Price/Description/Buy Now) ---
 const CourseCard = ({
   href,
+  tap,
   title,
   description,
   price,
@@ -42,6 +45,7 @@ const CourseCard = ({
   isLight,
 }: {
   href: string;
+  tap: string;
   title: string;
   description: string;
   price: string;
@@ -51,6 +55,7 @@ const CourseCard = ({
 }) => (
   <a
     href={href}
+    data-tap={tap}
     target="_blank"
     rel="noopener noreferrer"
     className={`group block overflow-hidden rounded-2xl border transition-all duration-200 ${
@@ -61,8 +66,8 @@ const CourseCard = ({
   >
     {/* Full-Width Top Product Image */}
     <div
-      className={`relative aspect-[16/9] w-full overflow-hidden border-b bg-white ${
-        isLight ? 'border-slate-100' : 'border-white/[0.08]'
+      className={`relative aspect-[16/9] w-full overflow-hidden border-b ${
+        isLight ? 'border-slate-100 bg-white' : 'border-white/[0.08] bg-[#090909]'
       }`}
     >
       <Image
@@ -110,6 +115,7 @@ const CourseCard = ({
 // --- CLEAN 1:1 COACHING CARD ---
 const CoachingTierCard = ({
   href,
+  tap,
   title,
   cadence,
   description,
@@ -118,6 +124,7 @@ const CoachingTierCard = ({
   isLight,
 }: {
   href: string;
+  tap: string;
   title: string;
   cadence: string;
   description: string;
@@ -127,6 +134,7 @@ const CoachingTierCard = ({
 }) => (
   <a
     href={href}
+    data-tap={tap}
     target="_blank"
     rel="noopener noreferrer"
     className={`group flex flex-col justify-between rounded-2xl border p-4 sm:p-5 transition-all duration-200 ${
@@ -203,6 +211,7 @@ const CoachingTierCard = ({
 // --- COMPACT RESOURCE ROW ---
 const ResourceLink = ({
   href,
+  tap,
   title,
   subtitle,
   icon: Icon,
@@ -210,6 +219,7 @@ const ResourceLink = ({
   isLight,
 }: {
   href: string;
+  tap: string;
   title: string;
   subtitle: React.ReactNode;
   icon: React.ComponentType<{ size?: number; className?: string }>;
@@ -262,7 +272,7 @@ const ResourceLink = ({
 
   if (internal) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} data-tap={tap} className={classes}>
         {inner}
       </Link>
     );
@@ -271,6 +281,7 @@ const ResourceLink = ({
   return (
     <a
       href={href}
+      data-tap={tap}
       target={href.startsWith('mailto:') ? undefined : '_blank'}
       rel="noopener noreferrer"
       className={classes}
@@ -284,6 +295,7 @@ const ResourceLink = ({
 const VideoCard = ({ video, isLight }: { video: FeaturedVideo; isLight: boolean }) => (
   <a
     href={`https://www.youtube.com/watch?v=${video.id}`}
+    data-tap="youtube-video"
     target="_blank"
     rel="noopener noreferrer"
     className={`group flex items-center gap-3.5 rounded-2xl border p-2.5 transition-all duration-200 ${
@@ -329,8 +341,14 @@ const VideoCard = ({ video, isLight }: { video: FeaturedVideo; isLight: boolean 
 export default function LinksContent({ video }: { video: FeaturedVideo }) {
   const { isLight, toggleTheme } = useTheme();
 
+  const countTap = (e: React.MouseEvent<HTMLElement>) => {
+    const link = (e.target as Element).closest<HTMLElement>('a[data-tap]');
+    if (link?.dataset.tap) trackTap(link.dataset.tap);
+  };
+
   return (
     <main
+      onClick={countTap}
       style={{ fontFamily: "var(--font-barlow), 'Barlow', sans-serif" }}
       className={`min-h-screen w-full transition-colors duration-200 selection:bg-[#c9a747] selection:text-[#010101] flex flex-col items-center ${
         isLight
@@ -339,8 +357,20 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
       }`}
     >
       <div className="relative w-full max-w-md px-4 pt-8 pb-16 sm:pt-10">
-        {/* ═══════════ LIGHT / DARK MODE TOGGLE BUTTON ═══════════ */}
-        <div className="flex justify-end mb-2">
+        {/* ═══════════ BRANDS LINK + LIGHT / DARK MODE TOGGLE ═══════════ */}
+        <div className="flex items-center justify-between mb-2">
+          <Link
+            href="/ugc"
+            data-tap="brands-top"
+            className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all duration-200 ${
+              isLight
+                ? 'border-slate-200 bg-white text-[#0F172A] shadow-sm hover:border-[#c9a747]'
+                : 'border-white/[0.14] bg-[#090909] text-[#f5f5f5] hover:border-[#c9a747]/60'
+            }`}
+          >
+            For brands
+            <ArrowUpRight size={13} className={isLight ? 'text-[#9a7b24]' : 'text-[#c9a747]'} />
+          </Link>
           <button
             type="button"
             onClick={toggleTheme}
@@ -382,7 +412,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
               isLight ? 'text-slate-500' : 'text-[#8f8f8f]'
             }`}
           >
-            Boxing coach · 800K+ followers · Hamden, CT
+            Boxing coach · 800K+ followers · 150M+ views
           </p>
 
           {/* Compact Social Proof & Icons */}
@@ -392,11 +422,12 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
             }`}
           >
             <span
-              className={`font-semibold ${
+              className={`inline-flex items-center gap-1 font-semibold ${
                 isLight ? 'text-[#9a7b24]' : 'text-[#c9a747]'
               }`}
             >
-              800K+ Followers · 150M+ Views
+              <Star size={13} className="fill-current" aria-hidden />
+              5.0 · 55+ Google reviews
             </span>
             <span className={isLight ? 'text-slate-300' : 'text-white/20'}>
               |
@@ -404,6 +435,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
             <div className="flex items-center gap-2.5">
               <a
                 href="https://www.tiktok.com/@coachjoshofficial"
+                data-tap="tiktok"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TikTok"
@@ -413,6 +445,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
               </a>
               <a
                 href="https://instagram.com/coachjoshofficial"
+                data-tap="instagram"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -422,6 +455,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
               </a>
               <a
                 href="https://youtube.com/@coachjoshofficial?si=6dbXONGnIDN8VNuV"
+                data-tap="youtube-channel"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
@@ -431,6 +465,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
               </a>
               <a
                 href="https://www.facebook.com/share/1FFdkDPKzM/?mibextid=wwXIfr"
+                data-tap="facebook"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -440,6 +475,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
               </a>
               <a
                 href="https://discord.gg/Vhygw7DpVM"
+                data-tap="discord"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Discord"
@@ -470,16 +506,18 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
           </div>
           <CourseCard
             href="https://coachjosh1.gumroad.com/l/opdee"
+            tap="boxing-blueprint"
             title="Boxing Blueprint"
             description="Master the fundamentals. 4 complete modules."
             price="$97"
-            thumbnail="/images/courses/boxing-blueprint.jpg"
+            thumbnail="/images/courses/boxing-blueprint-coach.jpg"
             ctaText="Buy now"
             isLight={isLight}
           />
 
           <CourseCard
             href="https://coachjosh1.gumroad.com/l/boxing-self-defense-fundamentals"
+            tap="self-defense-fundamentals"
             title="Boxing & Self-Defense Fundamentals"
             description="28-minute complete beginner course with slow-mo biomechanics. No gear needed."
             price="$49"
@@ -490,6 +528,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
 
           <CourseCard
             href="https://coachjosh1.gumroad.com/l/cayuxl"
+            tap="partner-drills"
             title="Partner Drills"
             description="20-minute follow-along workout for two."
             price="$30"
@@ -500,6 +539,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
 
           <CourseCard
             href="https://coachjosh1.gumroad.com/l/ujrfqt"
+            tap="shadow-boxing"
             title="Home Shadow Boxing"
             description="22-minute workout. No equipment needed."
             price="$30"
@@ -532,6 +572,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
           <div className="space-y-3">
             <CoachingTierCard
               href="https://buy.stripe.com/eVq28q51463A6VY0dbfw401"
+              tap="coaching-tune-up"
               title="Tune Up Coaching"
               cadence="4 Calls / Month"
               description="Expert monthly direction with 4 1-on-1 coaching calls, training guidance, and messaging support."
@@ -541,6 +582,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
 
             <CoachingTierCard
               href="https://buy.stripe.com/8x2aEWdxAcrYa8a9NLfw402"
+              tap="coaching-online-development"
               title="Online Development"
               cadence="8 Calls / Month"
               description="Custom training plan, 8 1-on-1 coaching calls per month, technique video review, and direct messaging."
@@ -551,6 +593,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
 
             <CoachingTierCard
               href="https://buy.stripe.com/9B614malo4Zw4NQgc9fw403"
+              tap="coaching-elite"
               title="Elite 1:1 Coaching"
               cadence="10 Calls / Month"
               description="High-touch coaching with 10 1-on-1 calls per month, full camp customization, frequent film breakdowns, and priority access."
@@ -575,6 +618,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
 
           <ResourceLink
             href="https://coachjoshboxing.com"
+            tap="gym"
             title="Coach Josh Boxing Gym (Hamden, CT)"
             subtitle="Train in person with group classes and private sessions."
             icon={MapPin}
@@ -598,6 +642,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
           <div className="space-y-2.5">
             <ResourceLink
               href="mailto:COACHJOSHOFFICIAL@PLAYERSCLUBLLC.COM"
+              tap="email"
               title="Contact for Partnerships"
               subtitle={<>coachjoshofficial@<wbr />playersclubllc.com</>}
               icon={Mail}
@@ -606,6 +651,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
 
             <ResourceLink
               href="/ugc"
+              tap="brands"
               title="Brand Collaborations &amp; Media Kit"
               subtitle="800K+ followers · 150M+ organic views · Audience metrics"
               icon={Sparkles}
@@ -625,12 +671,14 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
         >
           <a
             href="mailto:COACHJOSHOFFICIAL@PLAYERSCLUBLLC.COM"
+            data-tap="footer-email"
             className="hover:text-[#c9a747] transition-colors"
           >
             Contact
           </a>
           <a
             href="https://instagram.com/coachjoshofficial"
+            data-tap="footer-instagram"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-[#c9a747] transition-colors"
@@ -639,6 +687,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
           </a>
           <a
             href="https://youtube.com/@coachjoshofficial?si=6dbXONGnIDN8VNuV"
+            data-tap="footer-youtube-channel"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-[#c9a747] transition-colors"
@@ -647,6 +696,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
           </a>
           <a
             href="https://www.tiktok.com/@coachjoshofficial"
+            data-tap="footer-tiktok"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-[#c9a747] transition-colors"
@@ -658,6 +708,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
         <div className="mt-4 text-center">
           <Link
             href="/"
+            data-tap="full-site"
             className={`inline-block px-4 py-3 text-xs font-medium underline underline-offset-4 hover:text-[#c9a747] transition-colors ${
               isLight ? 'text-slate-500' : 'text-[#8f8f8f]'
             }`}
