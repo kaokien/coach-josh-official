@@ -10,9 +10,6 @@ import {
   Zap,
   Loader2,
   BookOpen,
-  MapPin,
-  Calendar,
-  Clock,
 } from 'lucide-react';
 import { useClerk, useAuth, useUser } from '@clerk/nextjs';
 
@@ -296,85 +293,7 @@ const ProgramsSection = () => {
           </div>
         </div>
 
-        {/* ─── 2. IN-PERSON SEMINAR: TAMPA, FLORIDA ─── */}
-        <div className="mt-20">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2
-                style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-                className="font-display text-4xl md:text-5xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
-              >
-                In-Person Seminar (Florida)
-              </h2>
-            </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-3 py-1 text-xs font-semibold text-[var(--gold-text)]">
-              <Clock size={12} /> Limited to 20 Spots
-            </span>
-          </div>
-
-          <a
-            href="https://calendly.com/coachjoshofficial-playersclubllc/coachjosh-boxing-intensive-tampa-90-minutes"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group block overflow-hidden rounded-2xl border border-[#c9a747]/55 bg-[var(--bg-card)] shadow-[0_4px_24px_rgba(201,167,71,0.1)] transition-all duration-200 hover:border-[#c9a747] hover:bg-[var(--bg-card-hover)]"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Seminar Image */}
-              <div className="relative aspect-[16/9] lg:aspect-auto lg:min-h-[280px] lg:col-span-5 overflow-hidden bg-[#121212]">
-                <Image
-                  src="/images/courses/tampa-seminar-banner.jpg"
-                  alt="Coach Josh Tampa Florida Boxing Intensive"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 480px"
-                  className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-black/75 backdrop-blur-sm border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-[#f5f5f5]">
-                    <MapPin size={12} className="text-[#c9a747]" />
-                    Franklin Boxing Gym · Tampa, FL
-                  </span>
-                  <span className="rounded-md bg-[#c9a747] px-2.5 py-1 text-[11px] font-extrabold text-[#010101]">
-                    90 MIN
-                  </span>
-                </div>
-              </div>
-
-              {/* Seminar Content */}
-              <div className="p-6 md:p-8 lg:col-span-7 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <h3
-                      style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
-                      className="font-display text-3xl md:text-4xl font-normal uppercase tracking-wide text-[var(--text-primary)]"
-                    >
-                      Tampa Boxing Intensive
-                    </h3>
-                    <div className="flex items-baseline gap-1 shrink-0">
-                      <span className="text-2xl sm:text-3xl font-bold text-[#c9a747]">$60</span>
-                      <span className="text-xs text-[var(--text-muted)]">/person</span>
-                    </div>
-                  </div>
-                  <p className="mt-3 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-                    90-minute hands-on seminar covering combinations, footwork, slips, counters, and live technique corrections with Coach Josh. Limited to 20 spots per session.
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-5 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]">
-                    <Calendar size={13} className="text-[#c9a747]" />
-                    Dec 12, Dec 14 &amp; Dec 16 · Timed Sessions
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#c9a747] px-5 py-2 text-xs font-bold uppercase tracking-wide text-[#010101] transition-colors group-hover:bg-[#efd689]">
-                    Reserve Spot <ArrowUpRight size={14} />
-                  </span>
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-
-        {/* ─── 3. 1-ON-1 ONLINE COACHING TIERS ─── */}
+        {/* ─── 2. 1-ON-1 ONLINE COACHING TIERS ─── */}
         <div id="coaching" className="mt-24 pt-16 border-t border-[var(--border-subtle)]">
           <div className="text-center mb-12">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--gold-badge-border)] bg-[var(--gold-badge-bg)] px-3.5 py-1 text-xs font-semibold text-[var(--gold-text)]">
