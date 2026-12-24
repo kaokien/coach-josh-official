@@ -103,12 +103,12 @@ export default function AboutPage() {
               <div className="relative w-full lg:w-[380px] xl:w-[420px] shrink-0">
                 <div className="relative overflow-hidden rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)] h-[340px] sm:h-[400px] lg:h-auto lg:[aspect-ratio:3/4] shadow-[0_20px_50px_rgba(0,0,0,0.28)]">
                   <Image
-                    src="/coach-josh-hero.webp"
+                    src="/coach-josh-about.jpg"
                     alt="Coach Josh, Professional Boxing Coach"
                     fill
                     sizes="(max-width: 1024px) 100vw, 420px"
                     quality={90}
-                    className="object-cover object-[50%_42%]"
+                    className="object-cover object-[50%_45%]"
                     priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#010101]/75 via-transparent to-transparent pointer-events-none" />

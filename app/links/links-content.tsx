@@ -543,7 +543,7 @@ export default function LinksContent({ video }: { video: FeaturedVideo }) {
             title="Home Shadow Boxing"
             description="22-minute workout. No equipment needed."
             price="$30"
-            thumbnail="/images/courses/shadow-boxing.jpg"
+            thumbnail="/images/courses/shadow-boxing-stance.jpg"
             ctaText="Buy now"
             isLight={isLight}
           />
